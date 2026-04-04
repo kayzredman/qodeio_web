@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QodeIO — Website Mockup</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #0072CE;
+    --blue-dark: #005BA1;
+    --blue-light: #3A9BDC;
+    --gray-logo: #7D8895;
+    --dark-bg: #0B1120;
+    --dark-card: #111827;
+    --dark-card-hover: #1a2332;
+    --dark-border: #1e293b;
+    --white: #ffffff;
+    --gray-100: #f1f5f9;
+    --gray-300: #cbd5e1;
+    --gray-400: #94a3b8;
+    --gray-500: #64748b;
+    --gradient-blue: linear-gradient(135deg, #0072CE, #3A9BDC);
+    --gradient-dark: linear-gradient(180deg, #0B1120 0%, #0f1a2e 100%);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--dark-bg);
+    color: var(--gray-100);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ====== HEADER ====== */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(11, 17, 32, 0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    padding: 0 40px;
+    height: 72px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 24px; font-weight: 700; text-decoration: none;
+  }
+  .logo .qode { color: var(--gray-logo); }
+  .logo .io { color: var(--blue); }
+  .nav-links { display: flex; gap: 32px; align-items: center; }
+  .nav-links a {
+    color: var(--gray-400); text-decoration: none; font-size: 14px; font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-cta {
+    background: var(--gradient-blue); color: var(--white) !important;
+    padding: 10px 24px; border-radius: 8px; font-weight: 600;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 4px 20px rgba(0, 114, 206, 0.4); }
+
+  /* ====== SECTION HELPERS ====== */
+  .section { padding: 120px 40px; max-width: 1200px; margin: 0 auto; }
+  .section-label {
+    display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--blue); margin-bottom: 16px;
+    background: rgba(0, 114, 206, 0.1); padding: 6px 16px; border-radius: 100px;
+  }
+  .section-title {
+    font-size: 44px; font-weight: 800; line-height: 1.15; margin-bottom: 20px;
+    letter-spacing: -0.02em;
+  }
+  .section-subtitle {
+    font-size: 18px; color: var(--gray-400); max-width: 600px; line-height: 1.7;
+  }
+
+  /* ====== HERO ====== */
+  .hero {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    text-align: center; position: relative; padding-top: 72px;
+    background: radial-gradient(ellipse at 50% 0%, rgba(0, 114, 206, 0.12) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 50%, rgba(58, 155, 220, 0.06) 0%, transparent 40%),
+                var(--dark-bg);
+  }
+  .hero-content { max-width: 820px; padding: 0 24px; }
+  .hero .section-label { margin-bottom: 24px; }
+  .hero h1 {
+    font-size: 64px; font-weight: 900; line-height: 1.08;
+    letter-spacing: -0.03em; margin-bottom: 24px;
+  }
+  .hero h1 .gradient-text {
+    background: linear-gradient(135deg, var(--blue), var(--blue-light), #60b4f7);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero p {
+    font-size: 20px; color: var(--gray-400); max-width: 580px;
+    margin: 0 auto 40px; line-height: 1.7;
+  }
+  .hero-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gradient-blue); color: var(--white); padding: 16px 36px;
+    border-radius: 12px; font-size: 16px; font-weight: 600; text-decoration: none;
+    transition: all 0.3s; border: none; cursor: pointer;
+    box-shadow: 0 4px 24px rgba(0, 114, 206, 0.3);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0, 114, 206, 0.5); }
+  .btn-secondary {
+    background: transparent; color: var(--gray-300); padding: 16px 36px;
+    border-radius: 12px; font-size: 16px; font-weight: 600; text-decoration: none;
+    transition: all 0.3s; border: 1px solid var(--dark-border); cursor: pointer;
+  }
+  .btn-secondary:hover { border-color: var(--gray-500); color: var(--white); background: rgba(255,255,255,0.03); }
+
+  /* Floating grid pattern behind hero */
+  .hero::before {
+    content: ''; position: absolute; inset: 0; opacity: 0.03;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
+  }
+
+  /* Stats bar */
+  .stats-bar {
+    display: flex; justify-content: center; gap: 64px; margin-top: 80px;
+    padding-top: 40px; border-top: 1px solid var(--dark-border); flex-wrap: wrap;
+  }
+  .stat { text-align: center; }
+  .stat-number { font-size: 36px; font-weight: 800; color: var(--white); }
+  .stat-number span { color: var(--blue); }
+  .stat-label { font-size: 14px; color: var(--gray-500); margin-top: 4px; }
+
+  /* ====== PROBLEM/PAIN SECTION ====== */
+  .pain-section {
+    background: linear-gradient(180deg, var(--dark-bg) 0%, #090e1a 100%);
+    border-top: 1px solid var(--dark-border);
+    border-bottom: 1px solid var(--dark-border);
+  }
+  .pain-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 24px; margin-top: 60px;
+  }
+  .pain-card {
+    background: var(--dark-card); border: 1px solid var(--dark-border);
+    border-radius: 16px; padding: 36px;
+    transition: all 0.3s;
+  }
+  .pain-card:hover { border-color: rgba(0, 114, 206, 0.3); background: var(--dark-card-hover); }
+  .pain-icon {
+    width: 48px; height: 48px; border-radius: 12px; display: flex;
+    align-items: center; justify-content: center; font-size: 22px;
+    background: rgba(239, 68, 68, 0.1); margin-bottom: 20px;
+  }
+  .pain-card h3 { font-size: 20px; font-weight: 700; margin-bottom: 10px; }
+  .pain-card p { font-size: 15px; color: var(--gray-400); line-height: 1.7; }
+
+  /* ====== SERVICES SECTION ====== */
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 24px; margin-top: 60px;
+  }
+  .service-card {
+    background: var(--dark-card); border: 1px solid var(--dark-border);
+    border-radius: 16px; padding: 40px 32px;
+    transition: all 0.3s; position: relative; overflow: hidden;
+  }
+  .service-card:hover { border-color: rgba(0, 114, 206, 0.4); transform: translateY(-4px); }
+  .service-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--gradient-blue); opacity: 0; transition: opacity 0.3s;
+  }
+  .service-card:hover::before { opacity: 1; }
+  .service-icon {
+    width: 56px; height: 56px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center; font-size: 26px;
+    background: rgba(0, 114, 206, 0.1); margin-bottom: 24px;
+  }
+  .service-card h3 { font-size: 20px; font-weight: 700; margin-bottom: 12px; }
+  .service-card p { font-size: 15px; color: var(--gray-400); line-height: 1.7; margin-bottom: 20px; }
+  .service-features { list-style: none; }
+  .service-features li {
+    font-size: 13px; color: var(--gray-400); padding: 4px 0;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .service-features li::before {
+    content: '✓'; color: var(--blue); font-weight: 700; font-size: 12px;
+  }
+
+  /* ====== PROCESS SECTION ====== */
+  .process-section { background: var(--dark-bg); }
+  .process-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 32px; margin-top: 60px; position: relative;
+  }
+  .process-step { text-align: center; position: relative; }
+  .process-number {
+    width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 24px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; font-weight: 800; color: var(--blue);
+    background: rgba(0, 114, 206, 0.1); border: 2px solid rgba(0, 114, 206, 0.3);
+  }
+  .process-step h3 { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+  .process-step p { font-size: 14px; color: var(--gray-400); line-height: 1.6; }
+
+  /* ====== WHY / ABOUT SECTION ====== */
+  .why-section {
+    background: linear-gradient(180deg, #090e1a 0%, var(--dark-bg) 100%);
+    border-top: 1px solid var(--dark-border);
+  }
+  .why-layout {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+    align-items: center; margin-top: 60px;
+  }
+  .why-text h3 { font-size: 28px; font-weight: 700; margin-bottom: 20px; }
+  .why-text p { font-size: 16px; color: var(--gray-400); line-height: 1.8; margin-bottom: 16px; }
+  .why-values { display: flex; flex-direction: column; gap: 20px; margin-top: 32px; }
+  .why-value {
+    display: flex; gap: 16px; align-items: flex-start;
+    padding: 24px; background: var(--dark-card); border-radius: 14px;
+    border: 1px solid var(--dark-border); transition: all 0.3s;
+  }
+  .why-value:hover { border-color: rgba(0, 114, 206, 0.3); }
+  .why-value-icon {
+    width: 44px; height: 44px; min-width: 44px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center; font-size: 20px;
+    background: rgba(0, 114, 206, 0.1);
+  }
+  .why-value h4 { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+  .why-value p { font-size: 14px; color: var(--gray-400); margin: 0; line-height: 1.5; }
+
+  /* ====== CTA SECTION ====== */
+  .cta-section {
+    padding: 120px 40px; text-align: center; position: relative;
+    background: radial-gradient(ellipse at 50% 50%, rgba(0, 114, 206, 0.15) 0%, transparent 60%),
+                var(--dark-bg);
+  }
+  .cta-box {
+    max-width: 700px; margin: 0 auto;
+    background: linear-gradient(135deg, rgba(0, 114, 206, 0.08), rgba(58, 155, 220, 0.04));
+    border: 1px solid rgba(0, 114, 206, 0.2); border-radius: 24px; padding: 64px 48px;
+  }
+  .cta-box h2 { font-size: 38px; font-weight: 800; margin-bottom: 16px; letter-spacing: -0.02em; }
+  .cta-box p { color: var(--gray-400); font-size: 18px; margin-bottom: 36px; }
+
+  /* ====== FOOTER ====== */
+  footer {
+    border-top: 1px solid var(--dark-border);
+    padding: 64px 40px 32px; background: #070b14;
+  }
+  .footer-content {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px;
+  }
+  .footer-brand .logo { margin-bottom: 16px; }
+  .footer-brand p { font-size: 14px; color: var(--gray-500); max-width: 280px; line-height: 1.7; }
+  .footer-col h4 {
+    font-size: 13px; font-weight: 700; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--gray-400); margin-bottom: 20px;
+  }
+  .footer-col a {
+    display: block; color: var(--gray-500); text-decoration: none;
+    font-size: 14px; padding: 6px 0; transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--white); }
+  .footer-bottom {
+    max-width: 1200px; margin: 48px auto 0; padding-top: 24px;
+    border-top: 1px solid var(--dark-border);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-bottom p { font-size: 13px; color: var(--gray-500); }
+  .footer-socials { display: flex; gap: 16px; }
+  .footer-socials a {
+    width: 36px; height: 36px; border-radius: 8px; display: flex;
+    align-items: center; justify-content: center; font-size: 16px;
+    background: var(--dark-card); border: 1px solid var(--dark-border);
+    color: var(--gray-400); text-decoration: none; transition: all 0.2s;
+  }
+  .footer-socials a:hover { border-color: var(--blue); color: var(--blue); }
+
+  /* ====== RESPONSIVE ====== */
+  @media (max-width: 1024px) {
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .process-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-content { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 40px; }
+    .hero p { font-size: 17px; }
+    .section-title { font-size: 32px; }
+    .section { padding: 80px 20px; }
+    .pain-grid, .services-grid { grid-template-columns: 1fr; }
+    .process-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
+    .why-layout { grid-template-columns: 1fr; gap: 40px; }
+    .stats-bar { gap: 32px; }
+    .footer-content { grid-template-columns: 1fr; gap: 32px; }
+    .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+    .nav-links { display: none; }
+    header { padding: 0 20px; }
+    .cta-box { padding: 40px 24px; }
+    .cta-box h2 { font-size: 28px; }
+  }
+
+  /* ====== ANIMATIONS ====== */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-content { animation: fadeUp 0.8s ease-out; }
+
+  /* Mockup badge */
+  .mockup-badge {
+    position: fixed; bottom: 24px; right: 24px; z-index: 999;
+    background: var(--gradient-blue); color: white; padding: 12px 24px;
+    border-radius: 100px; font-size: 13px; font-weight: 700;
+    letter-spacing: 1px; text-transform: uppercase;
+    box-shadow: 0 8px 32px rgba(0, 114, 206, 0.4);
+  }
+</style>
+</head>
+<body>
+
+<!-- MOCKUP BADGE -->
+<div class="mockup-badge">QodeIO Mockup v1</div>
+
+<!-- ====== HEADER ====== -->
+<header>
+  <a href="#" class="logo">
+    <span class="qode">Qode</span><span class="io">IO</span>
+  </a>
+  <nav class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#process">Process</a>
+    <a href="#about">About</a>
+    <a href="#contact" class="nav-cta">Get Started</a>
+  </nav>
+</header>
+
+<!-- ====== HERO ====== -->
+<section class="hero">
+  <div class="hero-content">
+    <span class="section-label">From Code to Creation</span>
+    <h1>We Build Digital<br>Products That <span class="gradient-text">Drive Growth</span></h1>
+    <p>
+      A forward-thinking tech studio helping startups and entrepreneurs
+      transform bold ideas into scalable, production-ready digital solutions.
+    </p>
+    <div class="hero-buttons">
+      <a href="#contact" class="btn-primary">Start Your Project</a>
+      <a href="#services" class="btn-secondary">Explore Services</a>
+    </div>
+    <div class="stats-bar">
+      <div class="stat">
+        <div class="stat-number">9<span>+</span></div>
+        <div class="stat-label">Years in Business</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">50<span>+</span></div>
+        <div class="stat-label">Projects Delivered</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">100<span>%</span></div>
+        <div class="stat-label">Client Satisfaction</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">24<span>/7</span></div>
+        <div class="stat-label">Support Available</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== PAIN SECTION ====== -->
+<section class="pain-section">
+  <div class="section">
+    <span class="section-label">The Challenge</span>
+    <div class="section-title">Sound Familiar?</div>
+    <div class="section-subtitle">
+      Every growing business hits these roadblocks. The question is—how long do you stay stuck?
+    </div>
+    <div class="pain-grid">
+      <div class="pain-card">
+        <div class="pain-icon">⏳</div>
+        <h3>Slow Time-to-Market</h3>
+        <p>Your competitor launched last month. You're still waiting on development. Every week of delay is revenue left on the table.</p>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">🔧</div>
+        <h3>Unreliable Freelancers</h3>
+        <p>Missed deadlines, inconsistent quality, and zero accountability. You need a partner, not a vendor who disappears.</p>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">💸</div>
+        <h3>Budget Overruns</h3>
+        <p>Projects that were "almost done" three months ago keep eating into your runway with surprise scope creep.</p>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">📉</div>
+        <h3>Tech Debt from Day One</h3>
+        <p>Quick hacks become permanent problems. Your MVP shouldn't be a house of cards that crumbles at scale.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== SERVICES SECTION ====== -->
+<section id="services">
+  <div class="section">
+    <span class="section-label">What We Do</span>
+    <div class="section-title">End-to-End Digital Services</div>
+    <div class="section-subtitle">
+      From concept to deployment, we deliver solutions engineered for performance, security, and growth.
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🌐</div>
+        <h3>Web Solutions</h3>
+        <p>Dynamic, high-performance web platforms built with modern frameworks.</p>
+        <ul class="service-features">
+          <li>Next.js & React applications</li>
+          <li>Responsive & accessible design</li>
+          <li>SEO & performance optimization</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📱</div>
+        <h3>Mobile Development</h3>
+        <p>Cross-platform mobile apps that feel native and perform flawlessly.</p>
+        <ul class="service-features">
+          <li>iOS & Android development</li>
+          <li>React Native & Flutter</li>
+          <li>App Store optimization</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">⚙️</div>
+        <h3>Custom Software</h3>
+        <p>Tailored software solutions that automate workflows and unlock efficiency.</p>
+        <ul class="service-features">
+          <li>Enterprise applications</li>
+          <li>API design & integration</li>
+          <li>Legacy system modernization</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">☁️</div>
+        <h3>Cloud Solutions</h3>
+        <p>Scalable cloud infrastructure that grows seamlessly with your business.</p>
+        <ul class="service-features">
+          <li>AWS, Azure & GCP</li>
+          <li>DevOps & CI/CD pipelines</li>
+          <li>Auto-scaling architecture</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔒</div>
+        <h3>Data & InfoSec</h3>
+        <p>Protect your assets and turn data into actionable business intelligence.</p>
+        <ul class="service-features">
+          <li>Security audits & compliance</li>
+          <li>Data analytics & BI dashboards</li>
+          <li>Threat detection & response</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🚀</div>
+        <h3>Digital Transformation</h3>
+        <p>Strategic consulting to modernize operations and accelerate growth.</p>
+        <ul class="service-features">
+          <li>Technology strategy & roadmap</li>
+          <li>Process automation</li>
+          <li>Change management support</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== PROCESS SECTION ====== -->
+<section id="process" class="process-section" style="border-top: 1px solid var(--dark-border);">
+  <div class="section">
+    <div style="text-align: center;">
+      <span class="section-label">How We Work</span>
+      <div class="section-title" style="text-align: center;">From Idea to Launch in 4 Steps</div>
+      <div class="section-subtitle" style="margin: 0 auto;">
+        A transparent, collaborative process designed to ship quality software—on time and on budget.
+      </div>
+    </div>
+    <div class="process-grid">
+      <div class="process-step">
+        <div class="process-number">01</div>
+        <h3>Discovery</h3>
+        <p>We deep-dive into your goals, users, and market to define a clear product vision and roadmap.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-number">02</div>
+        <h3>Design</h3>
+        <p>Wireframes, prototypes, and UI designs validated with real user feedback before a line of code.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-number">03</div>
+        <h3>Develop</h3>
+        <p>Agile sprints with weekly demos. Clean, tested code delivered incrementally so you see progress fast.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-number">04</div>
+        <h3>Deploy & Scale</h3>
+        <p>Launch with CI/CD, monitoring, and ongoing support to iterate and grow with confidence.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== WHY / ABOUT SECTION ====== -->
+<section id="about" class="why-section">
+  <div class="section">
+    <span class="section-label">Why QodeIO</span>
+    <div class="section-title">Built Different Since 2016</div>
+    <div class="why-layout">
+      <div class="why-text">
+        <p>
+          We're not a massive agency. We're a focused team of senior engineers
+          and designers who care deeply about craft. Every project gets our
+          full attention—because your startup's success is our reputation.
+        </p>
+        <p>
+          From MVPs to enterprise platforms, we've helped founders across
+          industries turn concepts into products that users love and investors fund.
+        </p>
+        <a href="#contact" class="btn-primary" style="display: inline-block; margin-top: 24px;">
+          Let's Talk About Your Project
+        </a>
+      </div>
+      <div class="why-values">
+        <div class="why-value">
+          <div class="why-value-icon">💡</div>
+          <div>
+            <h4>Innovation First</h4>
+            <p>We use the latest proven technologies—not hype—to build solutions that last.</p>
+          </div>
+        </div>
+        <div class="why-value">
+          <div class="why-value-icon">🤝</div>
+          <div>
+            <h4>True Partnership</h4>
+            <p>We work as an extension of your team, with complete transparency at every step.</p>
+          </div>
+        </div>
+        <div class="why-value">
+          <div class="why-value-icon">🎯</div>
+          <div>
+            <h4>Results-Driven</h4>
+            <p>We measure success by your outcomes—adoption, revenue, and growth metrics that matter.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== CTA SECTION ====== -->
+<section id="contact" class="cta-section">
+  <div class="cta-box">
+    <span class="section-label">Get Started</span>
+    <h2>Ready to Build<br>Something Great?</h2>
+    <p>Book a free consultation and let's explore how QodeIO can bring your vision to life.</p>
+    <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+      <a href="mailto:hello@qode.io" class="btn-primary">Start a Conversation</a>
+      <a href="#" class="btn-secondary">View Case Studies</a>
+    </div>
+  </div>
+</section>
+
+<!-- ====== FOOTER ====== -->
+<footer>
+  <div class="footer-content">
+    <div class="footer-brand">
+      <a href="#" class="logo">
+        <span class="qode">Qode</span><span class="io">IO</span>
+      </a>
+      <p>From Code to Creation. Building tomorrow's digital solutions for startups and enterprises since 2016.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <a href="#">Web Solutions</a>
+      <a href="#">Mobile Development</a>
+      <a href="#">Custom Software</a>
+      <a href="#">Cloud Solutions</a>
+      <a href="#">Data & InfoSec</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#">About Us</a>
+      <a href="#">Case Studies</a>
+      <a href="#">Careers</a>
+      <a href="#">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Resources</h4>
+      <a href="#">Blog</a>
+      <a href="#">Documentation</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2016–2026 QodeIO. All rights reserved.</p>
+    <div class="footer-socials">
+      <a href="#">in</a>
+      <a href="#">𝕏</a>
+      <a href="#">gh</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,71 +1,180 @@
+const values = [
+  { icon: "💡", title: "Innovation", desc: "Latest proven tech, not hype" },
+  { icon: "🤝", title: "Integrity", desc: "Transparent partnerships" },
+  { icon: "🎯", title: "Impact", desc: "Results that matter" },
+  { icon: "⭐", title: "Excellence", desc: "Quality in every detail" },
+];
+
 export default function About() {
   return (
-    <section id="about" className="w-full py-12 sm:py-16 lg:py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 relative overflow-hidden">
-      {/* Subtle circuit background - hidden on mobile */}
-      <div className="absolute inset-0 opacity-10 hidden sm:block">
-        <svg className="w-full h-full" preserveAspectRatio="none" viewBox="0 0 1200 600">
-          <line x1="0" y1="200" x2="1200" y2="200" stroke="rgb(34, 211, 238)" strokeWidth="1.5" />
-          <line x1="0" y1="400" x2="1200" y2="400" stroke="rgb(34, 211, 238)" strokeWidth="1.5" />
-          <line x1="300" y1="0" x2="300" y2="600" stroke="rgb(34, 211, 238)" strokeWidth="1.5" />
-          <line x1="600" y1="0" x2="600" y2="600" stroke="rgb(34, 211, 238)" strokeWidth="1.5" />
-          <line x1="900" y1="0" x2="900" y2="600" stroke="rgb(34, 211, 238)" strokeWidth="1.5" />
-          <circle cx="300" cy="200" r="5" fill="rgb(34, 211, 238)" />
-          <circle cx="600" cy="400" r="5" fill="rgb(34, 211, 238)" />
-          <circle cx="900" cy="200" r="5" fill="rgb(34, 211, 238)" />
-        </svg>
-      </div>
-
-      <div className="w-full max-w-7xl mx-auto relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-16 items-start">
-          {/* Left side content */}
-          <div className="space-y-4 sm:space-y-6">
-            <h2 className="text-2xl sm:text-3xl lg:text-5xl font-bold text-white">
-              About Us
-            </h2>
-            
-            <p className="text-sm sm:text-base lg:text-lg text-gray-300 sm:text-gray-400 leading-relaxed">
-              At QodeIO, we believe in the power of innovation and technology to transform businesses. From code to creation, we deliver solutions that drive success and exceed expectations.
-            </p>
-
-            <p className="text-sm sm:text-base lg:text-lg text-gray-300 sm:text-gray-400 leading-relaxed">
-              Our team of dedicated professionals brings years of expertise in software development, digital strategy, and technology consulting. We partner with our clients to understand their unique challenges and deliver custom solutions that create lasting impact.
-            </p>
-
-            <div className="pt-2 sm:pt-4">
-              <button className="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 sm:px-8 py-2 sm:py-3 rounded-lg transition-colors text-sm sm:text-base w-full sm:w-auto text-center">
-                Learn More
-              </button>
-            </div>
-          </div>
-
-          {/* Right side - Feature highlights */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3 sm:gap-4 lg:gap-6">
-            <div className="bg-slate-800/50 backdrop-blur border border-cyan-400/20 rounded-xl p-4 sm:p-6 hover:border-cyan-400/50 transition-colors">
-              <div className="w-10 h-10 sm:w-12 sm:h-12 bg-cyan-400/20 rounded-lg flex items-center justify-center mb-3 sm:mb-4">
-                <span className="text-cyan-400 text-lg sm:text-xl">⚡</span>
+    <section
+      id="about"
+      style={{
+        background: "var(--bg-secondary)",
+        transition: "background var(--transition)",
+      }}
+    >
+      <div className="section">
+        <div className="container">
+          <div className="about-layout">
+            {/* Visual side */}
+            <div>
+              <div
+                style={{
+                  width: "100%",
+                  aspectRatio: "1",
+                  borderRadius: 24,
+                  background: "var(--about-visual-bg)",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  boxShadow: "var(--about-visual-shadow)",
+                  position: "relative",
+                  transition: "background var(--transition), box-shadow var(--transition)",
+                }}
+              >
+                <div style={{ textAlign: "center", padding: 40 }}>
+                  <div style={{ fontSize: 72, fontWeight: 900, letterSpacing: -3 }}>
+                    <span style={{ color: "var(--gray-logo)" }}>Qode</span>
+                    <span style={{ color: "var(--blue)" }}>IO</span>
+                  </div>
+                  <div style={{ color: "var(--text-muted)", fontSize: 16, marginTop: 12 }}>
+                    Pioneering the Future
+                  </div>
+                </div>
+                <div
+                  style={{
+                    position: "absolute",
+                    bottom: -16,
+                    left: -16,
+                    background: "var(--blue)",
+                    color: "#fff",
+                    padding: "16px 24px",
+                    borderRadius: 14,
+                    fontWeight: 800,
+                    fontSize: 14,
+                    boxShadow: "0 8px 24px rgba(0, 114, 206, 0.3)",
+                  }}
+                >
+                  <span style={{ fontSize: 28, display: "block", lineHeight: 1 }}>2016</span>
+                  Founded
+                </div>
               </div>
-              <h3 className="text-base sm:text-xl font-semibold text-white mb-2">Fast & Efficient</h3>
-              <p className="text-xs sm:text-sm text-gray-400">Optimized solutions built for performance and scalability.</p>
             </div>
 
-            <div className="bg-slate-800/50 backdrop-blur border border-cyan-400/20 rounded-xl p-4 sm:p-6 hover:border-cyan-400/50 transition-colors">
-              <div className="w-10 h-10 sm:w-12 sm:h-12 bg-cyan-400/20 rounded-lg flex items-center justify-center mb-3 sm:mb-4">
-                <span className="text-cyan-400 text-lg sm:text-xl">🎯</span>
+            {/* Text side */}
+            <div>
+              <div className="section-label">
+                <span className="line" /> About QodeIO
               </div>
-              <h3 className="text-base sm:text-xl font-semibold text-white mb-2">Focused Solutions</h3>
-              <p className="text-xs sm:text-sm text-gray-400">Tailored approaches to meet your specific business needs.</p>
-            </div>
-
-            <div className="bg-slate-800/50 backdrop-blur border border-cyan-400/20 rounded-xl p-4 sm:p-6 hover:border-cyan-400/50 transition-colors">
-              <div className="w-10 h-10 sm:w-12 sm:h-12 bg-cyan-400/20 rounded-lg flex items-center justify-center mb-3 sm:mb-4">
-                <span className="text-cyan-400 text-lg sm:text-xl">🚀</span>
+              <h2
+                style={{
+                  fontSize: 38,
+                  fontWeight: 800,
+                  lineHeight: 1.15,
+                  marginBottom: 24,
+                  letterSpacing: "-0.02em",
+                  color: "var(--text-primary)",
+                  transition: "color var(--transition)",
+                }}
+                className="about-title"
+              >
+                Pioneering the Future,
+                <br />
+                One Solution at a Time
+              </h2>
+              <p
+                style={{
+                  fontSize: 16,
+                  color: "var(--text-tertiary)",
+                  lineHeight: 1.8,
+                  marginBottom: 16,
+                  transition: "color var(--transition)",
+                }}
+              >
+                At QodeIO, we believe in the power of innovation to transform businesses and communities.
+                Since 2016, we&apos;ve been crafting bespoke strategies and cutting-edge technologies that
+                drive growth, efficiency, and meaningful change.
+              </p>
+              <p
+                style={{
+                  fontSize: 16,
+                  color: "var(--text-tertiary)",
+                  lineHeight: 1.8,
+                  marginBottom: 16,
+                  transition: "color var(--transition)",
+                }}
+              >
+                From MVPs to enterprise platforms, we&apos;ve helped founders across industries
+                turn bold concepts into products that users love and investors fund.
+              </p>
+              <div className="values-row">
+                {values.map((v) => (
+                  <div key={v.title} className="value-item">
+                    <div style={{ fontSize: 24, lineHeight: 1 }}>{v.icon}</div>
+                    <div>
+                      <h4
+                        style={{
+                          fontSize: 15,
+                          fontWeight: 700,
+                          marginBottom: 2,
+                          color: "var(--text-primary)",
+                          transition: "color var(--transition)",
+                        }}
+                      >
+                        {v.title}
+                      </h4>
+                      <p
+                        style={{
+                          fontSize: 13,
+                          color: "var(--text-muted)",
+                          margin: 0,
+                          transition: "color var(--transition)",
+                        }}
+                      >
+                        {v.desc}
+                      </p>
+                    </div>
+                  </div>
+                ))}
               </div>
-              <h3 className="text-base sm:text-xl font-semibold text-white mb-2">Innovation First</h3>
-              <p className="text-xs sm:text-sm text-gray-400">Cutting-edge technology and forward-thinking strategies.</p>
             </div>
           </div>
         </div>
       </div>
+      <style>{`
+        .about-layout {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 80px;
+          align-items: center;
+        }
+        .values-row {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 16px;
+          margin-top: 32px;
+        }
+        .value-item {
+          display: flex;
+          gap: 12px;
+          align-items: flex-start;
+          padding: 16px;
+          background: var(--value-bg);
+          border-radius: 12px;
+          border: 1px solid var(--value-border);
+          box-shadow: var(--shadow-sm);
+          transition: background var(--transition), border-color var(--transition), box-shadow var(--transition);
+        }
+        .value-item:hover { border-color: var(--border-hover); }
+        @media (max-width: 1024px) {
+          .about-layout { grid-template-columns: 1fr !important; gap: 48px !important; }
+        }
+        @media (max-width: 768px) {
+          .values-row { grid-template-columns: 1fr; }
+          .about-title { font-size: 30px !important; }
+        }
+      `}</style>
     </section>
   );
 }

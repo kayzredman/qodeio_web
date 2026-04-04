@@ -1,9 +1,23 @@
 import Hero from "./components/Hero";
+import StatsStrip from "./components/StatsStrip";
+import Services from "./components/Services";
+import CTABanner from "./components/CTABanner";
+import Process from "./components/Process";
+import About from "./components/About";
+import Testimonials from "./components/Testimonials";
+import ContactCTA from "./components/ContactCTA";
 
 export default function Home() {
   return (
-    <main className="bg-slate-950 text-white">
+    <>
       <Hero />
-    </main>
+      <StatsStrip />
+      <Services />
+      <CTABanner />
+      <Process />
+      <About />
+      <Testimonials />
+      <ContactCTA />
+    </>
   );
 }

@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QodeIO — Mockup v2 (Novus-Inspired)</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #0072CE;
+    --blue-dark: #005BA1;
+    --blue-light: #3A9BDC;
+    --blue-glow: rgba(0, 114, 206, 0.15);
+    --gray-logo: #7D8895;
+    --dark: #0f172a;
+    --dark-deep: #080d1a;
+    --dark-card: #111827;
+    --dark-surface: #1a2332;
+    --white: #ffffff;
+    --off-white: #f8fafc;
+    --gray-50: #f1f5f9;
+    --gray-100: #e2e8f0;
+    --gray-200: #cbd5e1;
+    --gray-300: #94a3b8;
+    --gray-400: #64748b;
+    --gray-500: #475569;
+    --gray-600: #334155;
+    --gradient-blue: linear-gradient(135deg, #0072CE, #3A9BDC);
+    --gradient-hero: linear-gradient(135deg, #0f172a 0%, #162544 50%, #0f172a 100%);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --shadow-card: 0 4px 24px rgba(0,0,0,0.06);
+    --shadow-card-hover: 0 12px 40px rgba(0,0,0,0.1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--white);
+    color: var(--dark);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ====== HEADER ====== */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    padding: 0 48px;
+    height: 72px;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: all 0.3s;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 3px;
+    font-size: 26px; font-weight: 800; text-decoration: none; letter-spacing: -0.5px;
+  }
+  .logo .qode { color: var(--gray-logo); }
+  .logo .io { color: var(--blue); }
+  .nav-links { display: flex; gap: 36px; align-items: center; }
+  .nav-links a {
+    color: var(--gray-500); text-decoration: none; font-size: 15px; font-weight: 500;
+    transition: color 0.2s; position: relative;
+  }
+  .nav-links a:hover { color: var(--dark); }
+  .nav-cta {
+    background: var(--blue) !important; color: var(--white) !important;
+    padding: 11px 28px; border-radius: var(--radius-sm); font-weight: 600 !important;
+    transition: all 0.2s; box-shadow: 0 2px 12px rgba(0, 114, 206, 0.25);
+  }
+  .nav-cta:hover { background: var(--blue-dark) !important; transform: translateY(-1px); box-shadow: 0 4px 20px rgba(0, 114, 206, 0.35); }
+
+  /* ====== HERO ====== */
+  .hero {
+    min-height: 100vh; display: flex; align-items: center;
+    padding: 120px 48px 80px;
+    background: linear-gradient(170deg, var(--off-white) 0%, var(--white) 40%, #eef4fb 100%);
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: -200px; right: -200px;
+    width: 700px; height: 700px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(0, 114, 206, 0.08) 0%, transparent 70%);
+  }
+  .hero::after {
+    content: ''; position: absolute; bottom: -100px; left: -100px;
+    width: 400px; height: 400px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(58, 155, 220, 0.06) 0%, transparent 70%);
+  }
+  .hero-inner {
+    max-width: 1200px; margin: 0 auto; width: 100%;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+    position: relative; z-index: 1;
+  }
+  .hero-text { }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 600; color: var(--blue);
+    background: rgba(0, 114, 206, 0.08); padding: 8px 18px; border-radius: 100px;
+    margin-bottom: 28px; letter-spacing: 0.5px;
+  }
+  .hero-badge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--blue); }
+  .hero h1 {
+    font-size: 56px; font-weight: 900; line-height: 1.08;
+    letter-spacing: -0.03em; margin-bottom: 24px; color: var(--dark);
+  }
+  .hero h1 .highlight { color: var(--blue); }
+  .hero-desc {
+    font-size: 18px; color: var(--gray-400); line-height: 1.8;
+    margin-bottom: 36px; max-width: 480px;
+  }
+  .hero-buttons { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 15px 32px; border-radius: var(--radius-sm); font-size: 15px;
+    font-weight: 600; text-decoration: none; transition: all 0.3s; cursor: pointer; border: none;
+  }
+  .btn-primary {
+    background: var(--blue); color: var(--white);
+    box-shadow: 0 4px 20px rgba(0, 114, 206, 0.3);
+  }
+  .btn-primary:hover { background: var(--blue-dark); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0, 114, 206, 0.4); }
+  .btn-outline {
+    background: transparent; color: var(--dark); border: 1.5px solid var(--gray-100);
+  }
+  .btn-outline:hover { border-color: var(--blue); color: var(--blue); background: rgba(0, 114, 206, 0.03); }
+  .btn-arrow { font-size: 18px; transition: transform 0.2s; }
+  .btn:hover .btn-arrow { transform: translateX(3px); }
+
+  /* Hero visual */
+  .hero-visual {
+    position: relative; display: flex; justify-content: center; align-items: center;
+  }
+  .hero-image-placeholder {
+    width: 100%; aspect-ratio: 1; border-radius: 24px;
+    background: linear-gradient(145deg, #e8f1fa, #dbeafe, #c3d9f0);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    box-shadow: 0 24px 80px rgba(0, 114, 206, 0.12);
+  }
+  .hero-image-placeholder .mockup-logo {
+    font-size: 64px; font-weight: 900; letter-spacing: -2px;
+  }
+  .hero-image-placeholder .mockup-logo .q { color: var(--gray-logo); }
+  .hero-image-placeholder .mockup-logo .i { color: var(--blue); }
+  .hero-image-placeholder .tagline {
+    color: var(--gray-400); font-size: 14px; font-weight: 500; margin-top: 8px;
+  }
+  /* Floating badges */
+  .float-badge {
+    position: absolute; background: var(--white); border-radius: 14px; padding: 14px 20px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.08); display: flex; align-items: center; gap: 10px;
+    font-size: 14px; font-weight: 600; color: var(--dark);
+  }
+  .float-badge.top-left { top: -20px; left: -30px; }
+  .float-badge.bottom-right { bottom: -16px; right: -24px; }
+  .float-badge .badge-icon {
+    width: 38px; height: 38px; border-radius: 10px; display: flex;
+    align-items: center; justify-content: center; font-size: 18px;
+  }
+  .float-badge .badge-icon.green { background: #ecfdf5; }
+  .float-badge .badge-icon.purple { background: #f3e8ff; }
+  .float-badge .badge-sub { font-size: 12px; color: var(--gray-300); font-weight: 400; }
+
+  /* ====== STATS MARQUEE ====== */
+  .stats-strip {
+    background: var(--dark); padding: 32px 48px;
+    display: flex; justify-content: center; gap: 80px; flex-wrap: wrap;
+  }
+  .strip-stat { display: flex; align-items: center; gap: 12px; }
+  .strip-stat .num { font-size: 28px; font-weight: 800; color: var(--white); }
+  .strip-stat .num span { color: var(--blue); }
+  .strip-stat .label { font-size: 14px; color: var(--gray-300); }
+
+  /* ====== SHARED ====== */
+  .container { max-width: 1200px; margin: 0 auto; width: 100%; }
+  .section { padding: 100px 48px; }
+  .section-header { margin-bottom: 56px; }
+  .section-label {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--blue); margin-bottom: 16px;
+  }
+  .section-label .line { width: 24px; height: 2px; background: var(--blue); border-radius: 2px; }
+  .section-title {
+    font-size: 42px; font-weight: 800; line-height: 1.15; margin-bottom: 16px;
+    letter-spacing: -0.02em;
+  }
+  .section-subtitle {
+    font-size: 17px; color: var(--gray-400); max-width: 560px; line-height: 1.7;
+  }
+  .section-header.center { text-align: center; }
+  .section-header.center .section-subtitle { margin: 0 auto; }
+
+  /* ====== SERVICES ====== */
+  .services-section { background: var(--off-white); }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  }
+  .svc-card {
+    background: var(--white); border: 1px solid rgba(0,0,0,0.05);
+    border-radius: var(--radius); padding: 40px 32px; transition: all 0.3s;
+    box-shadow: var(--shadow-card); position: relative; overflow: hidden;
+  }
+  .svc-card:hover {
+    transform: translateY(-6px); box-shadow: var(--shadow-card-hover);
+    border-color: rgba(0, 114, 206, 0.15);
+  }
+  .svc-icon {
+    width: 56px; height: 56px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center; font-size: 26px;
+    margin-bottom: 24px;
+  }
+  .svc-icon.web { background: #dbeafe; }
+  .svc-icon.mobile { background: #fce7f3; }
+  .svc-icon.software { background: #e0e7ff; }
+  .svc-icon.cloud { background: #d1fae5; }
+  .svc-icon.security { background: #fef3c7; }
+  .svc-icon.transform { background: #ede9fe; }
+  .svc-card h3 { font-size: 20px; font-weight: 700; margin-bottom: 12px; }
+  .svc-card p { font-size: 15px; color: var(--gray-400); line-height: 1.7; margin-bottom: 24px; }
+  .svc-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 14px; font-weight: 600; color: var(--blue); text-decoration: none;
+    transition: gap 0.2s;
+  }
+  .svc-link:hover { gap: 10px; }
+
+  /* ====== CTA BANNER ====== */
+  .cta-banner {
+    background: var(--gradient-hero); padding: 100px 48px; position: relative; overflow: hidden;
+  }
+  .cta-banner::before {
+    content: ''; position: absolute; top: 0; right: 0; bottom: 0; width: 50%;
+    background: radial-gradient(ellipse at 80% 50%, rgba(0, 114, 206, 0.15) 0%, transparent 60%);
+  }
+  .cta-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;
+    position: relative; z-index: 1;
+  }
+  .cta-text h2 {
+    font-size: 40px; font-weight: 800; color: var(--white); line-height: 1.15;
+    letter-spacing: -0.02em; margin-bottom: 20px;
+  }
+  .cta-text p { font-size: 17px; color: var(--gray-300); line-height: 1.7; margin-bottom: 32px; }
+  .cta-visual {
+    display: flex; justify-content: center; align-items: center;
+  }
+  .cta-image-box {
+    width: 100%; aspect-ratio: 4/3; border-radius: 20px;
+    background: linear-gradient(145deg, #1a2b45, #1e3355);
+    border: 1px solid rgba(255,255,255,0.08); display: flex;
+    align-items: center; justify-content: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+  .cta-image-box .inner-text {
+    color: var(--gray-300); font-size: 15px; text-align: center;
+    padding: 20px;
+  }
+  .cta-image-box .inner-text span { font-size: 48px; display: block; margin-bottom: 8px; }
+
+  /* ====== PROCESS ====== */
+  .process-section { background: var(--white); }
+  .process-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+  }
+  .proc-step {
+    padding: 40px 32px; position: relative; text-align: center;
+    border-right: 1px solid var(--gray-100);
+  }
+  .proc-step:last-child { border-right: none; }
+  .proc-num {
+    font-size: 48px; font-weight: 900; color: rgba(0, 114, 206, 0.1);
+    margin-bottom: 20px; line-height: 1;
+  }
+  .proc-icon {
+    width: 52px; height: 52px; border-radius: 50%; margin: 0 auto 20px;
+    display: flex; align-items: center; justify-content: center; font-size: 22px;
+    background: rgba(0, 114, 206, 0.08);
+  }
+  .proc-step h3 { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+  .proc-step p { font-size: 14px; color: var(--gray-400); line-height: 1.6; }
+
+  /* ====== ABOUT / WHY ====== */
+  .about-section { background: var(--off-white); }
+  .about-layout {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+  .about-visual {
+    position: relative;
+  }
+  .about-img-box {
+    width: 100%; aspect-ratio: 1; border-radius: 24px;
+    background: linear-gradient(145deg, #dbeafe, #e0e7ff);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 20px 60px rgba(0, 114, 206, 0.08);
+    position: relative;
+  }
+  .about-img-box .yr-badge {
+    position: absolute; bottom: -16px; left: -16px;
+    background: var(--blue); color: var(--white); padding: 16px 24px;
+    border-radius: 14px; font-weight: 800; font-size: 14px;
+    box-shadow: 0 8px 24px rgba(0, 114, 206, 0.3);
+  }
+  .about-img-box .yr-badge .big { font-size: 28px; display: block; line-height: 1; }
+  .about-text h2 {
+    font-size: 38px; font-weight: 800; line-height: 1.15; margin-bottom: 24px;
+    letter-spacing: -0.02em;
+  }
+  .about-text p { font-size: 16px; color: var(--gray-400); line-height: 1.8; margin-bottom: 16px; }
+  .values-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; }
+  .value-item {
+    display: flex; gap: 12px; align-items: flex-start; padding: 16px;
+    background: var(--white); border-radius: 12px; border: 1px solid rgba(0,0,0,0.04);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+  }
+  .value-icon { font-size: 24px; line-height: 1; }
+  .value-item h4 { font-size: 15px; font-weight: 700; margin-bottom: 2px; }
+  .value-item p { font-size: 13px; color: var(--gray-400); margin: 0; }
+
+  /* ====== TESTIMONIALS ====== */
+  .testimonials { background: var(--white); }
+  .testimonial-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  }
+  .t-card {
+    background: var(--off-white); border: 1px solid rgba(0,0,0,0.04);
+    border-radius: var(--radius); padding: 36px 28px;
+    transition: all 0.3s;
+  }
+  .t-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-card); }
+  .t-stars { color: #f59e0b; font-size: 14px; letter-spacing: 2px; margin-bottom: 16px; }
+  .t-quote { font-size: 15px; color: var(--gray-500); line-height: 1.7; margin-bottom: 24px; font-style: italic; }
+  .t-author { display: flex; align-items: center; gap: 12px; }
+  .t-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg, #dbeafe, #c7d2fe); display: flex;
+    align-items: center; justify-content: center; font-size: 18px; font-weight: 700;
+    color: var(--blue);
+  }
+  .t-name { font-size: 15px; font-weight: 700; }
+  .t-role { font-size: 13px; color: var(--gray-300); }
+
+  /* ====== CONTACT CTA ====== */
+  .contact-cta {
+    background: var(--off-white); padding: 100px 48px; text-align: center;
+  }
+  .contact-box {
+    max-width: 680px; margin: 0 auto; background: var(--white);
+    border: 1px solid rgba(0,0,0,0.06); border-radius: 24px;
+    padding: 64px 48px; box-shadow: 0 8px 40px rgba(0,0,0,0.04);
+  }
+  .contact-box h2 {
+    font-size: 36px; font-weight: 800; margin-bottom: 12px; letter-spacing: -0.02em;
+  }
+  .contact-box h2 .highlight { color: var(--blue); }
+  .contact-box p { color: var(--gray-400); font-size: 17px; margin-bottom: 32px; }
+  .contact-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+  /* ====== FOOTER ====== */
+  footer {
+    background: var(--dark-deep); padding: 64px 48px 32px;
+  }
+  .footer-grid {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1.2fr; gap: 48px;
+  }
+  .footer-brand .logo { margin-bottom: 16px; }
+  .footer-brand .logo .qode { color: #94a3b8; }
+  .footer-brand p { font-size: 14px; color: #64748b; max-width: 260px; line-height: 1.7; }
+  .fc h4 {
+    font-size: 13px; font-weight: 700; letter-spacing: 1.5px;
+    text-transform: uppercase; color: #94a3b8; margin-bottom: 20px;
+  }
+  .fc a {
+    display: block; color: #64748b; text-decoration: none;
+    font-size: 14px; padding: 5px 0; transition: color 0.2s;
+  }
+  .fc a:hover { color: var(--white); }
+  .subscribe-box { display: flex; gap: 8px; margin-top: 12px; }
+  .subscribe-box input {
+    flex: 1; padding: 10px 14px; border-radius: 8px; border: 1px solid #1e293b;
+    background: #111827; color: var(--white); font-size: 14px; outline: none;
+  }
+  .subscribe-box input::placeholder { color: #475569; }
+  .subscribe-box button {
+    padding: 10px 18px; border-radius: 8px; background: var(--blue); color: var(--white);
+    font-size: 13px; font-weight: 600; border: none; cursor: pointer; transition: background 0.2s;
+  }
+  .subscribe-box button:hover { background: var(--blue-dark); }
+  .footer-bottom {
+    max-width: 1200px; margin: 48px auto 0; padding-top: 24px;
+    border-top: 1px solid #1e293b;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-bottom p { font-size: 13px; color: #475569; }
+  .footer-socials { display: flex; gap: 12px; }
+  .footer-socials a {
+    width: 36px; height: 36px; border-radius: 50%; display: flex;
+    align-items: center; justify-content: center; font-size: 14px;
+    background: #111827; border: 1px solid #1e293b;
+    color: #64748b; text-decoration: none; transition: all 0.2s;
+  }
+  .footer-socials a:hover { border-color: var(--blue); color: var(--blue); }
+
+  /* ====== RESPONSIVE ====== */
+  @media (max-width: 1024px) {
+    .hero-inner, .cta-inner, .about-layout { grid-template-columns: 1fr; gap: 48px; }
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .process-grid { grid-template-columns: repeat(2, 1fr); }
+    .proc-step { border-right: none; border-bottom: 1px solid var(--gray-100); }
+    .testimonial-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .hero h1 { font-size: 44px; }
+    .hero-visual { order: -1; }
+  }
+  @media (max-width: 768px) {
+    header { padding: 0 20px; }
+    .nav-links .nav-text { display: none; }
+    .hero { padding: 100px 24px 60px; }
+    .hero h1 { font-size: 36px; }
+    .section { padding: 72px 24px; }
+    .section-title { font-size: 30px; }
+    .services-grid, .process-grid { grid-template-columns: 1fr; }
+    .values-row { grid-template-columns: 1fr; }
+    .cta-banner { padding: 72px 24px; }
+    .cta-text h2 { font-size: 30px; }
+    .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+    .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+    .stats-strip { gap: 32px; padding: 24px; }
+    .contact-box { padding: 40px 24px; }
+  }
+
+  /* ====== ANIMATION ====== */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-text { animation: fadeUp 0.7s ease-out; }
+  .hero-visual { animation: fadeUp 0.7s ease-out 0.15s both; }
+
+  /* Mockup badge */
+  .mockup-badge {
+    position: fixed; bottom: 20px; right: 20px; z-index: 999;
+    background: var(--blue); color: white; padding: 10px 22px;
+    border-radius: 100px; font-size: 12px; font-weight: 700;
+    letter-spacing: 1px; text-transform: uppercase;
+    box-shadow: 0 4px 20px rgba(0, 114, 206, 0.4);
+  }
+</style>
+</head>
+<body>
+
+<div class="mockup-badge">QodeIO Mockup v2</div>
+
+<!-- ====== HEADER ====== -->
+<header>
+  <a href="#" class="logo">
+    <span class="qode">Qode</span><span class="io">IO</span>
+  </a>
+  <nav class="nav-links">
+    <a href="#services" class="nav-text">Services</a>
+    <a href="#process" class="nav-text">How We Work</a>
+    <a href="#about" class="nav-text">About</a>
+    <a href="#contact" class="nav-text">Contact</a>
+    <a href="#contact" class="nav-cta">Get Free Consultation</a>
+  </nav>
+</header>
+
+<!-- ====== HERO ====== -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-badge"><span class="dot"></span> From Code to Creation</div>
+      <h1>Where <span class="highlight">Innovation</span><br>Meets Execution</h1>
+      <p class="hero-desc">
+        We are a forward-thinking tech studio dedicated to crafting cutting-edge
+        digital solutions that drive growth, efficiency, and meaningful impact
+        for startups and entrepreneurs.
+      </p>
+      <div class="hero-buttons">
+        <a href="#contact" class="btn btn-primary">Get Free Consultation <span class="btn-arrow">→</span></a>
+        <a href="#services" class="btn btn-outline">View Our Services</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-image-placeholder">
+        <div class="mockup-logo"><span class="q">Qode</span><span class="i">IO</span></div>
+        <div class="tagline">From Code to Creation</div>
+      </div>
+      <div class="float-badge top-left">
+        <div class="badge-icon green">✓</div>
+        <div>
+          <div>50+ Projects</div>
+          <div class="badge-sub">Successfully Delivered</div>
+        </div>
+      </div>
+      <div class="float-badge bottom-right">
+        <div class="badge-icon purple">⚡</div>
+        <div>
+          <div>Since 2016</div>
+          <div class="badge-sub">Trusted by Clients</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== STATS STRIP ====== -->
+<div class="stats-strip">
+  <div class="strip-stat">
+    <div class="num">9<span>+</span></div>
+    <div class="label">Years Experience</div>
+  </div>
+  <div class="strip-stat">
+    <div class="num">50<span>+</span></div>
+    <div class="label">Projects Delivered</div>
+  </div>
+  <div class="strip-stat">
+    <div class="num">100<span>%</span></div>
+    <div class="label">Client Satisfaction</div>
+  </div>
+  <div class="strip-stat">
+    <div class="num">24<span>/7</span></div>
+    <div class="label">Support Available</div>
+  </div>
+</div>
+
+<!-- ====== SERVICES ====== -->
+<section id="services" class="services-section">
+  <div class="section">
+    <div class="container">
+      <div class="section-header center">
+        <div class="section-label"><span class="line"></span> Our Expertise</div>
+        <div class="section-title">Comprehensive Digital Solutions</div>
+        <div class="section-subtitle">
+          We offer a complete range of services tailored to meet the diverse needs of startups and growing businesses.
+        </div>
+      </div>
+      <div class="services-grid">
+        <div class="svc-card">
+          <div class="svc-icon web">🌐</div>
+          <h3>Web Solutions</h3>
+          <p>Dynamic and scalable web platforms that engage your audience and achieve your business objectives.</p>
+          <a href="#" class="svc-link">Explore Web Solutions <span class="btn-arrow">→</span></a>
+        </div>
+        <div class="svc-card">
+          <div class="svc-icon mobile">📱</div>
+          <h3>Mobile Development</h3>
+          <p>Custom mobile applications designed for performance, usability, and seamless cross-platform integration.</p>
+          <a href="#" class="svc-link">Explore Mobile Solutions <span class="btn-arrow">→</span></a>
+        </div>
+        <div class="svc-card">
+          <div class="svc-icon software">⚙️</div>
+          <h3>Custom Software</h3>
+          <p>Tailored software solutions that automate your workflows and unlock operational efficiency at scale.</p>
+          <a href="#" class="svc-link">Explore Custom Software <span class="btn-arrow">→</span></a>
+        </div>
+        <div class="svc-card">
+          <div class="svc-icon cloud">☁️</div>
+          <h3>Cloud Solutions</h3>
+          <p>Scalable cloud infrastructure and migration services that grow seamlessly with your business.</p>
+          <a href="#" class="svc-link">Explore Cloud Solutions <span class="btn-arrow">→</span></a>
+        </div>
+        <div class="svc-card">
+          <div class="svc-icon security">🔒</div>
+          <h3>Data & InfoSec</h3>
+          <p>Protect your digital assets with enterprise-grade security and turn data into actionable intelligence.</p>
+          <a href="#" class="svc-link">Explore Data & InfoSec <span class="btn-arrow">→</span></a>
+        </div>
+        <div class="svc-card">
+          <div class="svc-icon transform">🚀</div>
+          <h3>Digital Transformation</h3>
+          <p>Navigate digital complexities with expert guidance and unlock new opportunities for growth.</p>
+          <a href="#" class="svc-link">Explore Transformation <span class="btn-arrow">→</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== CTA BANNER ====== -->
+<section class="cta-banner">
+  <div class="cta-inner">
+    <div class="cta-text">
+      <div class="section-label" style="color: var(--blue-light);"><span class="line" style="background: var(--blue-light);"></span> Ready to Build?</div>
+      <h2>Ready to Transform<br>Your Business?</h2>
+      <p>Let's co-create solutions that are innovative, sustainable, and impactful. Build the future together with QodeIO.</p>
+      <a href="#contact" class="btn btn-primary">Start Your Project Today <span class="btn-arrow">→</span></a>
+    </div>
+    <div class="cta-visual">
+      <div class="cta-image-box">
+        <div class="inner-text">
+          <span>🚀</span>
+          Your next big idea<br>starts here
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== PROCESS ====== -->
+<section id="process" class="process-section">
+  <div class="section">
+    <div class="container">
+      <div class="section-header center">
+        <div class="section-label"><span class="line"></span> How We Work</div>
+        <div class="section-title">From Idea to Launch</div>
+        <div class="section-subtitle">
+          A transparent, collaborative process designed to deliver quality solutions on time and on budget.
+        </div>
+      </div>
+      <div class="process-grid">
+        <div class="proc-step">
+          <div class="proc-num">01</div>
+          <div class="proc-icon">🔍</div>
+          <h3>Discovery</h3>
+          <p>Deep-dive into your goals, users, and market to define a clear product vision and roadmap.</p>
+        </div>
+        <div class="proc-step">
+          <div class="proc-num">02</div>
+          <div class="proc-icon">🎨</div>
+          <h3>Design</h3>
+          <p>Wireframes, prototypes, and polished UI validated with real user feedback before development.</p>
+        </div>
+        <div class="proc-step">
+          <div class="proc-num">03</div>
+          <div class="proc-icon">💻</div>
+          <h3>Develop</h3>
+          <p>Agile sprints with weekly demos. Clean, tested code delivered incrementally for fast progress.</p>
+        </div>
+        <div class="proc-step">
+          <div class="proc-num">04</div>
+          <div class="proc-icon">🚀</div>
+          <h3>Launch & Scale</h3>
+          <p>Deploy with CI/CD, monitoring, and ongoing support to iterate and grow with confidence.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== ABOUT / WHY ====== -->
+<section id="about" class="about-section">
+  <div class="section">
+    <div class="container">
+      <div class="about-layout">
+        <div class="about-visual">
+          <div class="about-img-box">
+            <div style="text-align: center; padding: 40px;">
+              <div style="font-size: 72px; font-weight: 900; letter-spacing: -3px;">
+                <span style="color: var(--gray-logo);">Qode</span><span style="color: var(--blue);">IO</span>
+              </div>
+              <div style="color: var(--gray-400); font-size: 16px; margin-top: 12px;">Pioneering the Future</div>
+            </div>
+            <div class="yr-badge">
+              <span class="big">2016</span>
+              Founded
+            </div>
+          </div>
+        </div>
+        <div class="about-text">
+          <div class="section-label"><span class="line"></span> About QodeIO</div>
+          <h2>Pioneering the Future,<br>One Solution at a Time</h2>
+          <p>
+            At QodeIO, we believe in the power of innovation to transform businesses and communities.
+            Since 2016, we've been crafting bespoke strategies and cutting-edge technologies that
+            drive growth, efficiency, and meaningful change.
+          </p>
+          <p>
+            From MVPs to enterprise platforms, we've helped founders across industries
+            turn bold concepts into products that users love and investors fund.
+          </p>
+          <div class="values-row">
+            <div class="value-item">
+              <div class="value-icon">💡</div>
+              <div>
+                <h4>Innovation</h4>
+                <p>Latest proven tech, not hype</p>
+              </div>
+            </div>
+            <div class="value-item">
+              <div class="value-icon">🤝</div>
+              <div>
+                <h4>Integrity</h4>
+                <p>Transparent partnerships</p>
+              </div>
+            </div>
+            <div class="value-item">
+              <div class="value-icon">🎯</div>
+              <div>
+                <h4>Impact</h4>
+                <p>Results that matter</p>
+              </div>
+            </div>
+            <div class="value-item">
+              <div class="value-icon">⭐</div>
+              <div>
+                <h4>Excellence</h4>
+                <p>Quality in every detail</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== TESTIMONIALS ====== -->
+<section class="testimonials">
+  <div class="section">
+    <div class="container">
+      <div class="section-header center">
+        <div class="section-label"><span class="line"></span> Client Stories</div>
+        <div class="section-title">What Our Clients Say</div>
+        <div class="section-subtitle">Hear from the founders and teams who trusted QodeIO to bring their vision to life.</div>
+      </div>
+      <div class="testimonial-grid">
+        <div class="t-card">
+          <div class="t-stars">★★★★★</div>
+          <div class="t-quote">"QodeIO transformed our digital presence completely. Their innovative approach and commitment to excellence exceeded our expectations and positioned us for future growth."</div>
+          <div class="t-author">
+            <div class="t-avatar">S</div>
+            <div>
+              <div class="t-name">Sarah K.</div>
+              <div class="t-role">CEO, TechStart Inc.</div>
+            </div>
+          </div>
+        </div>
+        <div class="t-card">
+          <div class="t-stars">★★★★★</div>
+          <div class="t-quote">"Working with QodeIO was a game-changer. Their expertise in digital transformation helped us streamline operations and improve efficiency by 40%. Highly recommended!"</div>
+          <div class="t-author">
+            <div class="t-avatar">M</div>
+            <div>
+              <div class="t-name">Michael C.</div>
+              <div class="t-role">CTO, Global Ventures</div>
+            </div>
+          </div>
+        </div>
+        <div class="t-card">
+          <div class="t-stars">★★★★★</div>
+          <div class="t-quote">"The team's innovative approach and attention to detail is remarkable. They guided us through a complex build with professionalism. The results speak for themselves."</div>
+          <div class="t-author">
+            <div class="t-avatar">D</div>
+            <div>
+              <div class="t-name">David T.</div>
+              <div class="t-role">Founder, Innovation Labs</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== CONTACT CTA ====== -->
+<section id="contact" class="contact-cta">
+  <div class="contact-box">
+    <div class="section-label" style="justify-content: center;"><span class="line"></span> Get Started</div>
+    <h2>Ready to Build<br>Something <span class="highlight">Great</span>?</h2>
+    <p>Book a free consultation and see what we can create together.</p>
+    <div class="contact-btns">
+      <a href="mailto:hello@qode.io" class="btn btn-primary">Start a Conversation <span class="btn-arrow">→</span></a>
+      <a href="#" class="btn btn-outline">View Case Studies</a>
+    </div>
+  </div>
+</section>
+
+<!-- ====== FOOTER ====== -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="logo">
+        <span class="qode">Qode</span><span class="io">IO</span>
+      </a>
+      <p>From Code to Creation. Crafting bespoke strategies and cutting-edge technologies for business growth since 2016.</p>
+    </div>
+    <div class="fc">
+      <h4>Services</h4>
+      <a href="#">Web Solutions</a>
+      <a href="#">Mobile Development</a>
+      <a href="#">Custom Software</a>
+      <a href="#">Cloud Solutions</a>
+      <a href="#">Digital Transformation</a>
+    </div>
+    <div class="fc">
+      <h4>Company</h4>
+      <a href="#">About Us</a>
+      <a href="#">Case Studies</a>
+      <a href="#">Insights</a>
+      <a href="#">Contact</a>
+    </div>
+    <div class="fc">
+      <h4>Stay Updated</h4>
+      <p style="font-size: 14px; color: #64748b; margin-bottom: 12px;">Get the latest insights and updates.</p>
+      <div class="subscribe-box">
+        <input type="email" placeholder="Your email">
+        <button>Subscribe</button>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2016–2026 QodeIO. All rights reserved.</p>
+    <div class="footer-socials">
+      <a href="#">f</a>
+      <a href="#">𝕏</a>
+      <a href="#">in</a>
+      <a href="#">ig</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

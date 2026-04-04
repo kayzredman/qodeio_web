@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QodeIO — Final Mockup (Light + Dark)</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  /* =========================================
+     THEME VARIABLES
+     ========================================= */
+  :root {
+    --blue: #0072CE;
+    --blue-dark: #005BA1;
+    --blue-light: #3A9BDC;
+    --blue-glow: rgba(0, 114, 206, 0.15);
+    --gray-logo: #7D8895;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* LIGHT THEME */
+  [data-theme="light"] {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8fafc;
+    --bg-tertiary: #f1f5f9;
+    --bg-dark-section: #0f172a;
+    --bg-card: #ffffff;
+    --bg-card-hover: #ffffff;
+    --border: rgba(0, 0, 0, 0.06);
+    --border-hover: rgba(0, 114, 206, 0.15);
+    --text-primary: #0f172a;
+    --text-secondary: #334155;
+    --text-tertiary: #64748b;
+    --text-muted: #94a3b8;
+    --text-on-dark: #f1f5f9;
+    --shadow-sm: 0 2px 8px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 24px rgba(0,0,0,0.06);
+    --shadow-lg: 0 12px 40px rgba(0,0,0,0.1);
+    --shadow-blue: 0 4px 20px rgba(0, 114, 206, 0.25);
+    --header-bg: rgba(255, 255, 255, 0.92);
+    --header-border: rgba(0, 0, 0, 0.06);
+    --hero-gradient: linear-gradient(170deg, #f8fafc 0%, #ffffff 40%, #eef4fb 100%);
+    --hero-glow: rgba(0, 114, 206, 0.08);
+    --hero-glow2: rgba(58, 155, 220, 0.06);
+    --grid-opacity: 0;
+    --svc-web: #dbeafe;
+    --svc-mobile: #fce7f3;
+    --svc-software: #e0e7ff;
+    --svc-cloud: #d1fae5;
+    --svc-security: #fef3c7;
+    --svc-transform: #ede9fe;
+    --proc-border: #e2e8f0;
+    --proc-num-color: rgba(0, 114, 206, 0.08);
+    --proc-icon-bg: rgba(0, 114, 206, 0.08);
+    --about-visual-bg: linear-gradient(145deg, #dbeafe, #e0e7ff);
+    --about-visual-shadow: 0 20px 60px rgba(0, 114, 206, 0.08);
+    --testi-bg: #f8fafc;
+    --testi-border: rgba(0,0,0,0.04);
+    --contact-bg: #f8fafc;
+    --contact-card-bg: #ffffff;
+    --contact-card-border: rgba(0,0,0,0.06);
+    --contact-card-shadow: 0 8px 40px rgba(0,0,0,0.04);
+    --footer-bg: #080d1a;
+    --footer-text: #64748b;
+    --footer-heading: #94a3b8;
+    --footer-link: #64748b;
+    --footer-link-hover: #ffffff;
+    --footer-border: #1e293b;
+    --footer-input-bg: #111827;
+    --footer-input-border: #1e293b;
+    --footer-logo-gray: #94a3b8;
+    --float-badge-bg: #ffffff;
+    --float-badge-shadow: 0 8px 32px rgba(0,0,0,0.08);
+    --float-badge-text: #0f172a;
+    --value-bg: #ffffff;
+    --value-border: rgba(0,0,0,0.04);
+    --strip-bg: #0f172a;
+    --strip-text: #ffffff;
+    --strip-label: #cbd5e1;
+  }
+
+  /* DARK THEME */
+  [data-theme="dark"] {
+    --bg-primary: #0B1120;
+    --bg-secondary: #0f1a2e;
+    --bg-tertiary: #111827;
+    --bg-dark-section: #070b14;
+    --bg-card: #111827;
+    --bg-card-hover: #1a2332;
+    --border: rgba(255, 255, 255, 0.06);
+    --border-hover: rgba(0, 114, 206, 0.4);
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-tertiary: #94a3b8;
+    --text-muted: #64748b;
+    --text-on-dark: #f1f5f9;
+    --shadow-sm: 0 2px 8px rgba(0,0,0,0.2);
+    --shadow-md: 0 4px 24px rgba(0,0,0,0.3);
+    --shadow-lg: 0 12px 40px rgba(0,0,0,0.4);
+    --shadow-blue: 0 4px 20px rgba(0, 114, 206, 0.3);
+    --header-bg: rgba(11, 17, 32, 0.88);
+    --header-border: rgba(255, 255, 255, 0.06);
+    --hero-gradient: radial-gradient(ellipse at 50% 0%, rgba(0, 114, 206, 0.12) 0%, transparent 60%),
+                     radial-gradient(ellipse at 80% 50%, rgba(58, 155, 220, 0.06) 0%, transparent 40%),
+                     #0B1120;
+    --hero-glow: rgba(0, 114, 206, 0.12);
+    --hero-glow2: rgba(58, 155, 220, 0.08);
+    --grid-opacity: 0.03;
+    --svc-web: rgba(59, 130, 246, 0.12);
+    --svc-mobile: rgba(236, 72, 153, 0.12);
+    --svc-software: rgba(99, 102, 241, 0.12);
+    --svc-cloud: rgba(16, 185, 129, 0.12);
+    --svc-security: rgba(245, 158, 11, 0.12);
+    --svc-transform: rgba(139, 92, 246, 0.12);
+    --proc-border: rgba(255,255,255,0.06);
+    --proc-num-color: rgba(0, 114, 206, 0.12);
+    --proc-icon-bg: rgba(0, 114, 206, 0.1);
+    --about-visual-bg: linear-gradient(145deg, #162544, #1a2b45);
+    --about-visual-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    --testi-bg: #111827;
+    --testi-border: rgba(255,255,255,0.04);
+    --contact-bg: #0f1a2e;
+    --contact-card-bg: linear-gradient(135deg, rgba(0, 114, 206, 0.08), rgba(58, 155, 220, 0.04));
+    --contact-card-border: rgba(0, 114, 206, 0.2);
+    --contact-card-shadow: 0 8px 40px rgba(0,0,0,0.2);
+    --footer-bg: #050810;
+    --footer-text: #64748b;
+    --footer-heading: #94a3b8;
+    --footer-link: #64748b;
+    --footer-link-hover: #ffffff;
+    --footer-border: #1e293b;
+    --footer-input-bg: #0B1120;
+    --footer-input-border: #1e293b;
+    --footer-logo-gray: #94a3b8;
+    --float-badge-bg: #1a2332;
+    --float-badge-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    --float-badge-text: #f1f5f9;
+    --value-bg: #111827;
+    --value-border: rgba(255,255,255,0.04);
+    --strip-bg: #070b14;
+    --strip-text: #ffffff;
+    --strip-label: #94a3b8;
+  }
+
+  /* =========================================
+     RESET & BASE
+     ========================================= */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+    transition: background var(--transition), color var(--transition);
+  }
+
+  /* =========================================
+     HEADER
+     ========================================= */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: var(--header-bg);
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--header-border);
+    padding: 0 48px; height: 72px;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: background var(--transition), border-color var(--transition);
+  }
+  .logo {
+    display: flex; align-items: center; gap: 3px;
+    font-size: 26px; font-weight: 800; text-decoration: none; letter-spacing: -0.5px;
+  }
+  .logo .qode { color: var(--gray-logo); transition: color var(--transition); }
+  .logo .io { color: var(--blue); }
+
+  .nav-links { display: flex; gap: 32px; align-items: center; }
+  .nav-links a {
+    color: var(--text-muted); text-decoration: none; font-size: 14.5px; font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text-primary); }
+
+  .nav-cta {
+    background: var(--blue) !important; color: #fff !important;
+    padding: 10px 24px; border-radius: var(--radius-sm); font-weight: 600 !important;
+    transition: all 0.2s; box-shadow: var(--shadow-blue);
+  }
+  .nav-cta:hover { background: var(--blue-dark) !important; transform: translateY(-1px); }
+
+  /* Theme Toggle */
+  .theme-toggle {
+    width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--border);
+    background: var(--bg-card); display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 18px; transition: all 0.2s; color: var(--text-tertiary);
+    margin-left: 4px;
+  }
+  .theme-toggle:hover { border-color: var(--blue); color: var(--blue); }
+  [data-theme="light"] .theme-toggle .icon-sun { display: none; }
+  [data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+
+  /* =========================================
+     BUTTONS
+     ========================================= */
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 15px 32px; border-radius: var(--radius-sm); font-size: 15px;
+    font-weight: 600; text-decoration: none; transition: all 0.3s; cursor: pointer; border: none;
+  }
+  .btn-primary {
+    background: var(--blue); color: #fff; box-shadow: var(--shadow-blue);
+  }
+  .btn-primary:hover { background: var(--blue-dark); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0, 114, 206, 0.4); }
+  .btn-outline {
+    background: transparent; color: var(--text-primary);
+    border: 1.5px solid var(--border);
+  }
+  .btn-outline:hover { border-color: var(--blue); color: var(--blue); background: rgba(0, 114, 206, 0.03); }
+  .btn-arrow { font-size: 18px; transition: transform 0.2s; }
+  .btn:hover .btn-arrow { transform: translateX(3px); }
+
+  /* =========================================
+     SHARED SECTION STYLES
+     ========================================= */
+  .container { max-width: 1200px; margin: 0 auto; width: 100%; }
+  .section { padding: 100px 48px; }
+  .section-header { margin-bottom: 56px; }
+  .section-header.center { text-align: center; }
+  .section-header.center .section-subtitle { margin: 0 auto; }
+  .section-label {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--blue); margin-bottom: 16px;
+  }
+  .section-label .line { width: 24px; height: 2px; background: var(--blue); border-radius: 2px; }
+  .section-title {
+    font-size: 42px; font-weight: 800; line-height: 1.15; margin-bottom: 16px;
+    letter-spacing: -0.02em; color: var(--text-primary);
+    transition: color var(--transition);
+  }
+  .section-subtitle {
+    font-size: 17px; color: var(--text-tertiary); max-width: 560px; line-height: 1.7;
+    transition: color var(--transition);
+  }
+
+  /* =========================================
+     HERO
+     ========================================= */
+  .hero {
+    min-height: 100vh; display: flex; align-items: center;
+    padding: 120px 48px 80px;
+    background: var(--hero-gradient);
+    position: relative; overflow: hidden;
+    transition: background var(--transition);
+  }
+  .hero::before {
+    content: ''; position: absolute; top: -200px; right: -200px;
+    width: 700px; height: 700px; border-radius: 50%;
+    background: radial-gradient(circle, var(--hero-glow) 0%, transparent 70%);
+    transition: background var(--transition);
+  }
+  .hero::after {
+    content: ''; position: absolute; bottom: -100px; left: -100px;
+    width: 400px; height: 400px; border-radius: 50%;
+    background: radial-gradient(circle, var(--hero-glow2) 0%, transparent 70%);
+    transition: background var(--transition);
+  }
+  /* Grid pattern (dark mode only) */
+  .hero-grid {
+    position: absolute; inset: 0; opacity: var(--grid-opacity);
+    background-image:
+      linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
+    transition: opacity var(--transition);
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 1200px; margin: 0 auto; width: 100%;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+    position: relative; z-index: 1;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 600; color: var(--blue);
+    background: rgba(0, 114, 206, 0.08); padding: 8px 18px; border-radius: 100px;
+    margin-bottom: 28px; letter-spacing: 0.5px;
+  }
+  .hero-badge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--blue); }
+  .hero h1 {
+    font-size: 56px; font-weight: 900; line-height: 1.08;
+    letter-spacing: -0.03em; margin-bottom: 24px; color: var(--text-primary);
+    transition: color var(--transition);
+  }
+  .hero h1 .highlight { color: var(--blue); }
+  [data-theme="dark"] .hero h1 .highlight {
+    background: linear-gradient(135deg, var(--blue), var(--blue-light), #60b4f7);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .hero-desc {
+    font-size: 18px; color: var(--text-tertiary); line-height: 1.8;
+    margin-bottom: 36px; max-width: 480px;
+    transition: color var(--transition);
+  }
+  .hero-buttons { display: flex; gap: 14px; flex-wrap: wrap; }
+
+  /* Hero visual */
+  .hero-visual { position: relative; display: flex; justify-content: center; align-items: center; }
+  .hero-image-box {
+    width: 100%; aspect-ratio: 1; border-radius: 24px;
+    background: var(--about-visual-bg);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    transition: background var(--transition), box-shadow var(--transition);
+  }
+  .hero-image-box .mockup-logo { font-size: 64px; font-weight: 900; letter-spacing: -2px; }
+  .hero-image-box .mockup-logo .q { color: var(--gray-logo); }
+  .hero-image-box .mockup-logo .i { color: var(--blue); }
+  .hero-image-box .tagline { color: var(--text-muted); font-size: 14px; font-weight: 500; margin-top: 8px; }
+
+  .float-badge {
+    position: absolute; background: var(--float-badge-bg); border-radius: 14px;
+    padding: 14px 20px; box-shadow: var(--float-badge-shadow);
+    display: flex; align-items: center; gap: 10px;
+    font-size: 14px; font-weight: 600; color: var(--float-badge-text);
+    border: 1px solid var(--border);
+    transition: background var(--transition), box-shadow var(--transition), border-color var(--transition), color var(--transition);
+  }
+  .float-badge.top-left { top: -20px; left: -30px; }
+  .float-badge.bottom-right { bottom: -16px; right: -24px; }
+  .float-badge .badge-icon {
+    width: 38px; height: 38px; border-radius: 10px; display: flex;
+    align-items: center; justify-content: center; font-size: 18px;
+  }
+  .float-badge .badge-icon.green { background: rgba(16, 185, 129, 0.12); }
+  .float-badge .badge-icon.purple { background: rgba(139, 92, 246, 0.12); }
+  .float-badge .badge-sub { font-size: 12px; color: var(--text-muted); font-weight: 400; }
+
+  /* =========================================
+     STATS STRIP
+     ========================================= */
+  .stats-strip {
+    background: var(--strip-bg); padding: 32px 48px;
+    display: flex; justify-content: center; gap: 80px; flex-wrap: wrap;
+    transition: background var(--transition);
+  }
+  .strip-stat { display: flex; align-items: center; gap: 12px; }
+  .strip-stat .num { font-size: 28px; font-weight: 800; color: var(--strip-text); transition: color var(--transition); }
+  .strip-stat .num span { color: var(--blue); }
+  .strip-stat .label { font-size: 14px; color: var(--strip-label); transition: color var(--transition); }
+
+  /* =========================================
+     SERVICES
+     ========================================= */
+  .services-section {
+    background: var(--bg-secondary);
+    transition: background var(--transition);
+  }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .svc-card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 40px 32px;
+    box-shadow: var(--shadow-sm); position: relative; overflow: hidden;
+    transition: all 0.3s, background var(--transition), border-color var(--transition), box-shadow var(--transition);
+  }
+  .svc-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: var(--border-hover); }
+  .svc-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--blue), var(--blue-light)); opacity: 0; transition: opacity 0.3s;
+  }
+  .svc-card:hover::before { opacity: 1; }
+  .svc-icon {
+    width: 56px; height: 56px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center; font-size: 26px;
+    margin-bottom: 24px; transition: background var(--transition);
+  }
+  .svc-icon.web { background: var(--svc-web); }
+  .svc-icon.mobile { background: var(--svc-mobile); }
+  .svc-icon.software { background: var(--svc-software); }
+  .svc-icon.cloud { background: var(--svc-cloud); }
+  .svc-icon.security { background: var(--svc-security); }
+  .svc-icon.transform { background: var(--svc-transform); }
+  .svc-card h3 { font-size: 20px; font-weight: 700; margin-bottom: 12px; color: var(--text-primary); transition: color var(--transition); }
+  .svc-card p { font-size: 15px; color: var(--text-tertiary); line-height: 1.7; margin-bottom: 24px; transition: color var(--transition); }
+  .svc-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 14px; font-weight: 600; color: var(--blue); text-decoration: none; transition: gap 0.2s;
+  }
+  .svc-link:hover { gap: 10px; }
+
+  /* =========================================
+     CTA BANNER (always dark)
+     ========================================= */
+  .cta-banner {
+    background: linear-gradient(135deg, #0f172a 0%, #162544 50%, #0f172a 100%);
+    padding: 100px 48px; position: relative; overflow: hidden;
+  }
+  .cta-banner::before {
+    content: ''; position: absolute; top: 0; right: 0; bottom: 0; width: 50%;
+    background: radial-gradient(ellipse at 80% 50%, rgba(0, 114, 206, 0.15) 0%, transparent 60%);
+  }
+  .cta-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;
+    position: relative; z-index: 1;
+  }
+  .cta-text h2 { font-size: 40px; font-weight: 800; color: #f1f5f9; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 20px; }
+  .cta-text p { font-size: 17px; color: #94a3b8; line-height: 1.7; margin-bottom: 32px; }
+  .cta-visual { display: flex; justify-content: center; align-items: center; }
+  .cta-image-box {
+    width: 100%; aspect-ratio: 4/3; border-radius: 20px;
+    background: linear-gradient(145deg, #1a2b45, #1e3355);
+    border: 1px solid rgba(255,255,255,0.08); display: flex;
+    align-items: center; justify-content: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+  .cta-image-box .inner-text { color: #94a3b8; font-size: 15px; text-align: center; padding: 20px; }
+  .cta-image-box .inner-text span { font-size: 48px; display: block; margin-bottom: 8px; }
+
+  /* =========================================
+     PROCESS
+     ========================================= */
+  .process-section {
+    background: var(--bg-primary);
+    transition: background var(--transition);
+  }
+  .process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+  .proc-step {
+    padding: 40px 28px; position: relative; text-align: center;
+    border-right: 1px solid var(--proc-border);
+    transition: border-color var(--transition);
+  }
+  .proc-step:last-child { border-right: none; }
+  .proc-num {
+    font-size: 48px; font-weight: 900; color: var(--proc-num-color);
+    margin-bottom: 20px; line-height: 1; transition: color var(--transition);
+  }
+  .proc-icon {
+    width: 52px; height: 52px; border-radius: 50%; margin: 0 auto 20px;
+    display: flex; align-items: center; justify-content: center; font-size: 22px;
+    background: var(--proc-icon-bg); transition: background var(--transition);
+  }
+  .proc-step h3 { font-size: 18px; font-weight: 700; margin-bottom: 10px; color: var(--text-primary); transition: color var(--transition); }
+  .proc-step p { font-size: 14px; color: var(--text-tertiary); line-height: 1.6; transition: color var(--transition); }
+
+  /* =========================================
+     ABOUT
+     ========================================= */
+  .about-section {
+    background: var(--bg-secondary);
+    transition: background var(--transition);
+  }
+  .about-layout {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+  .about-img-box {
+    width: 100%; aspect-ratio: 1; border-radius: 24px;
+    background: var(--about-visual-bg);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: var(--about-visual-shadow);
+    position: relative;
+    transition: background var(--transition), box-shadow var(--transition);
+  }
+  .about-img-box .logo-display { text-align: center; padding: 40px; }
+  .about-img-box .logo-display .big-logo { font-size: 72px; font-weight: 900; letter-spacing: -3px; }
+  .about-img-box .logo-display .big-logo .q { color: var(--gray-logo); }
+  .about-img-box .logo-display .big-logo .i { color: var(--blue); }
+  .about-img-box .logo-display .sub { color: var(--text-muted); font-size: 16px; margin-top: 12px; }
+  .yr-badge {
+    position: absolute; bottom: -16px; left: -16px;
+    background: var(--blue); color: #fff; padding: 16px 24px;
+    border-radius: 14px; font-weight: 800; font-size: 14px;
+    box-shadow: 0 8px 24px rgba(0, 114, 206, 0.3);
+  }
+  .yr-badge .big { font-size: 28px; display: block; line-height: 1; }
+  .about-text h2 {
+    font-size: 38px; font-weight: 800; line-height: 1.15; margin-bottom: 24px;
+    letter-spacing: -0.02em; color: var(--text-primary); transition: color var(--transition);
+  }
+  .about-text p { font-size: 16px; color: var(--text-tertiary); line-height: 1.8; margin-bottom: 16px; transition: color var(--transition); }
+  .values-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; }
+  .value-item {
+    display: flex; gap: 12px; align-items: flex-start; padding: 16px;
+    background: var(--value-bg); border-radius: 12px; border: 1px solid var(--value-border);
+    box-shadow: var(--shadow-sm);
+    transition: background var(--transition), border-color var(--transition), box-shadow var(--transition);
+  }
+  .value-item:hover { border-color: var(--border-hover); }
+  .value-icon { font-size: 24px; line-height: 1; }
+  .value-item h4 { font-size: 15px; font-weight: 700; margin-bottom: 2px; color: var(--text-primary); transition: color var(--transition); }
+  .value-item p { font-size: 13px; color: var(--text-muted); margin: 0; transition: color var(--transition); }
+
+  /* =========================================
+     TESTIMONIALS
+     ========================================= */
+  .testimonials {
+    background: var(--bg-primary);
+    transition: background var(--transition);
+  }
+  .testimonial-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .t-card {
+    background: var(--testi-bg); border: 1px solid var(--testi-border);
+    border-radius: var(--radius); padding: 36px 28px;
+    transition: all 0.3s, background var(--transition), border-color var(--transition);
+  }
+  .t-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+  .t-stars { color: #f59e0b; font-size: 14px; letter-spacing: 2px; margin-bottom: 16px; }
+  .t-quote { font-size: 15px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 24px; font-style: italic; transition: color var(--transition); }
+  .t-author { display: flex; align-items: center; gap: 12px; }
+  .t-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--proc-icon-bg); display: flex;
+    align-items: center; justify-content: center; font-size: 18px; font-weight: 700;
+    color: var(--blue); transition: background var(--transition);
+  }
+  .t-name { font-size: 15px; font-weight: 700; color: var(--text-primary); transition: color var(--transition); }
+  .t-role { font-size: 13px; color: var(--text-muted); transition: color var(--transition); }
+
+  /* =========================================
+     CONTACT CTA
+     ========================================= */
+  .contact-cta {
+    background: var(--contact-bg);
+    padding: 100px 48px; text-align: center;
+    transition: background var(--transition);
+  }
+  .contact-box {
+    max-width: 680px; margin: 0 auto;
+    background: var(--contact-card-bg);
+    border: 1px solid var(--contact-card-border);
+    border-radius: 24px; padding: 64px 48px;
+    box-shadow: var(--contact-card-shadow);
+    transition: background var(--transition), border-color var(--transition), box-shadow var(--transition);
+  }
+  .contact-box h2 {
+    font-size: 36px; font-weight: 800; margin-bottom: 12px; letter-spacing: -0.02em;
+    color: var(--text-primary); transition: color var(--transition);
+  }
+  .contact-box h2 .highlight { color: var(--blue); }
+  .contact-box p { color: var(--text-tertiary); font-size: 17px; margin-bottom: 32px; transition: color var(--transition); }
+  .contact-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+  /* =========================================
+     FOOTER (always dark)
+     ========================================= */
+  footer {
+    background: var(--footer-bg); padding: 64px 48px 32px;
+    transition: background var(--transition);
+  }
+  .footer-grid {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1.2fr; gap: 48px;
+  }
+  .footer-brand .logo { margin-bottom: 16px; }
+  .footer-brand .logo .qode { color: var(--footer-logo-gray); }
+  .footer-brand p { font-size: 14px; color: var(--footer-text); max-width: 260px; line-height: 1.7; }
+  .fc h4 {
+    font-size: 13px; font-weight: 700; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--footer-heading); margin-bottom: 20px;
+  }
+  .fc a {
+    display: block; color: var(--footer-link); text-decoration: none;
+    font-size: 14px; padding: 5px 0; transition: color 0.2s;
+  }
+  .fc a:hover { color: var(--footer-link-hover); }
+  .subscribe-box { display: flex; gap: 8px; margin-top: 12px; }
+  .subscribe-box input {
+    flex: 1; padding: 10px 14px; border-radius: 8px;
+    border: 1px solid var(--footer-input-border);
+    background: var(--footer-input-bg); color: #fff; font-size: 14px; outline: none;
+    transition: border-color 0.2s;
+  }
+  .subscribe-box input::placeholder { color: #475569; }
+  .subscribe-box input:focus { border-color: var(--blue); }
+  .subscribe-box button {
+    padding: 10px 18px; border-radius: 8px; background: var(--blue); color: #fff;
+    font-size: 13px; font-weight: 600; border: none; cursor: pointer; transition: background 0.2s;
+  }
+  .subscribe-box button:hover { background: var(--blue-dark); }
+  .footer-bottom {
+    max-width: 1200px; margin: 48px auto 0; padding-top: 24px;
+    border-top: 1px solid var(--footer-border);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-bottom p { font-size: 13px; color: #475569; }
+  .footer-socials { display: flex; gap: 12px; }
+  .footer-socials a {
+    width: 36px; height: 36px; border-radius: 50%; display: flex;
+    align-items: center; justify-content: center; font-size: 14px;
+    background: var(--footer-input-bg); border: 1px solid var(--footer-border);
+    color: var(--footer-link); text-decoration: none; transition: all 0.2s;
+  }
+  .footer-socials a:hover { border-color: var(--blue); color: var(--blue); }
+
+  /* =========================================
+     RESPONSIVE
+     ========================================= */
+  @media (max-width: 1024px) {
+    .hero-inner, .cta-inner, .about-layout { grid-template-columns: 1fr; gap: 48px; }
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .process-grid { grid-template-columns: repeat(2, 1fr); }
+    .proc-step { border-right: none; border-bottom: 1px solid var(--proc-border); }
+    .proc-step:nth-child(2) { border-right: none; }
+    .testimonial-grid { grid-template-columns: 1fr; max-width: 500px; margin: 0 auto; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .hero h1 { font-size: 44px; }
+    .hero-visual { order: -1; }
+  }
+  @media (max-width: 768px) {
+    header { padding: 0 20px; }
+    .nav-links .nav-text { display: none; }
+    .nav-links { gap: 12px; }
+    .hero { padding: 100px 24px 60px; }
+    .hero h1 { font-size: 36px; }
+    .section { padding: 72px 24px; }
+    .section-title { font-size: 30px; }
+    .services-grid, .process-grid { grid-template-columns: 1fr; }
+    .proc-step { border-right: none; border-bottom: 1px solid var(--proc-border); }
+    .values-row { grid-template-columns: 1fr; }
+    .cta-banner { padding: 72px 24px; }
+    .cta-inner { grid-template-columns: 1fr; }
+    .cta-text h2 { font-size: 30px; }
+    .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+    .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+    .stats-strip { gap: 32px; padding: 24px; }
+    .contact-box { padding: 40px 24px; }
+    .about-text h2 { font-size: 30px; }
+    .float-badge { display: none; }
+  }
+
+  /* =========================================
+     ANIMATIONS
+     ========================================= */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-text { animation: fadeUp 0.7s ease-out; }
+  .hero-visual { animation: fadeUp 0.7s ease-out 0.15s both; }
+
+  /* Mockup badge */
+  .mockup-badge {
+    position: fixed; bottom: 20px; left: 20px; z-index: 999;
+    background: var(--blue); color: white; padding: 10px 22px;
+    border-radius: 100px; font-size: 12px; font-weight: 700;
+    letter-spacing: 1px; text-transform: uppercase;
+    box-shadow: 0 4px 20px rgba(0, 114, 206, 0.4);
+  }
+</style>
+</head>
+<body>
+
+<div class="mockup-badge">QodeIO Final Mockup</div>
+
+<!-- ====== HEADER ====== -->
+<header>
+  <a href="#" class="logo">
+    <span class="qode">Qode</span><span class="io">IO</span>
+  </a>
+  <nav class="nav-links">
+    <a href="#services" class="nav-text">Services</a>
+    <a href="#process" class="nav-text">How We Work</a>
+    <a href="#about" class="nav-text">About</a>
+    <a href="#contact" class="nav-text">Contact</a>
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+      <span class="icon-moon">🌙</span>
+      <span class="icon-sun">☀️</span>
+    </button>
+    <a href="#contact" class="nav-cta">Get Free Consultation</a>
+  </nav>
+</header>
+
+<!-- ====== HERO ====== -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-badge"><span class="dot"></span> From Code to Creation</div>
+      <h1>Where <span class="highlight">Innovation</span><br>Meets Execution</h1>
+      <p class="hero-desc">
+        We are a forward-thinking tech studio dedicated to crafting cutting-edge
+        digital solutions that drive growth, efficiency, and meaningful impact
+        for startups and entrepreneurs.
+      </p>
+      <div class="hero-buttons">
+        <a href="#contact" class="btn btn-primary">Get Free Consultation <span class="btn-arrow">→</span></a>
+        <a href="#services" class="btn btn-outline">View Our Services</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-image-box">
+        <div class="mockup-logo"><span class="q">Qode</span><span class="i">IO</span></div>
+        <div class="tagline">From Code to Creation</div>
+      </div>
+      <div class="float-badge top-left">
+        <div class="badge-icon green">✓</div>
+        <div>
+          <div>50+ Projects</div>
+          <div class="badge-sub">Successfully Delivered</div>
+        </div>
+      </div>
+      <div class="float-badge bottom-right">
+        <div class="badge-icon purple">⚡</div>
+        <div>
+          <div>Since 2016</div>
+          <div class="badge-sub">Trusted by Clients</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== STATS STRIP ====== -->
+<div class="stats-strip">
+  <div class="strip-stat">
+    <div class="num">9<span>+</span></div>
+    <div class="label">Years Experience</div>
+  </div>
+  <div class="strip-stat">
+    <div class="num">50<span>+</span></div>
+    <div class="label">Projects Delivered</div>
+  </div>
+  <div class="strip-stat">
+    <div class="num">100<span>%</span></div>
+    <div class="label">Client Satisfaction</div>
+  </div>
+  <div class="strip-stat">
+    <div class="num">24<span>/7</span></div>
+    <div class="label">Support Available</div>
+  </div>
+</div>
+
+<!-- ====== SERVICES ====== -->
+<section id="services" class="services-section">
+  <div class="section">
+    <div class="container">
+      <div class="section-header center">
+        <div class="section-label"><span class="line"></span> Our Expertise</div>
+        <div class="section-title">Comprehensive Digital Solutions</div>
+        <div class="section-subtitle">
+          We offer a complete range of services tailored to meet the diverse needs of startups and growing businesses.
+        </div>
+      </div>
+      <div class="services-grid">
+        <div class="svc-card">
+          <div class="svc-icon web">🌐</div>
+          <h3>Web Solutions</h3>
+          <p>Dynamic and scalable web platforms that engage your audience and achieve your business objectives.</p>
+          <a href="#" class="svc-link">Explore Web Solutions <span class="btn-arrow">→</span></a>
+        </div>
+        <div class="svc-card">
+          <div class="svc-icon mobile">📱</div>
+          <h3>Mobile Development</h3>
+          <p>Custom mobile applications designed for performance, usability, and seamless cross-platform integration.</p>
+          <a href="#" class="svc-link">Explore Mobile Solutions <span class="btn-arrow">→</span></a>
+        </div>
+        <div class="svc-card">
+          <div class="svc-icon software">⚙️</div>
+          <h3>Custom Software</h3>
+          <p>Tailored software solutions that automate your workflows and unlock operational efficiency at scale.</p>
+          <a href="#" class="svc-link">Explore Custom Software <span class="btn-arrow">→</span></a>
+        </div>
+        <div class="svc-card">
+          <div class="svc-icon cloud">☁️</div>
+          <h3>Cloud Solutions</h3>
+          <p>Scalable cloud infrastructure and migration services that grow seamlessly with your business.</p>
+          <a href="#" class="svc-link">Explore Cloud Solutions <span class="btn-arrow">→</span></a>
+        </div>
+        <div class="svc-card">
+          <div class="svc-icon security">🔒</div>
+          <h3>Data & InfoSec</h3>
+          <p>Protect your digital assets with enterprise-grade security and turn data into actionable intelligence.</p>
+          <a href="#" class="svc-link">Explore Data & InfoSec <span class="btn-arrow">→</span></a>
+        </div>
+        <div class="svc-card">
+          <div class="svc-icon transform">🚀</div>
+          <h3>Digital Transformation</h3>
+          <p>Navigate digital complexities with expert guidance and unlock new opportunities for growth.</p>
+          <a href="#" class="svc-link">Explore Transformation <span class="btn-arrow">→</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== CTA BANNER ====== -->
+<section class="cta-banner">
+  <div class="cta-inner">
+    <div class="cta-text">
+      <div class="section-label" style="color: var(--blue-light);"><span class="line" style="background: var(--blue-light);"></span> Ready to Build?</div>
+      <h2>Ready to Transform<br>Your Business?</h2>
+      <p>Let's co-create solutions that are innovative, sustainable, and impactful. Build the future together with QodeIO.</p>
+      <a href="#contact" class="btn btn-primary">Start Your Project Today <span class="btn-arrow">→</span></a>
+    </div>
+    <div class="cta-visual">
+      <div class="cta-image-box">
+        <div class="inner-text">
+          <span>🚀</span>
+          Your next big idea<br>starts here
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== PROCESS ====== -->
+<section id="process" class="process-section">
+  <div class="section">
+    <div class="container">
+      <div class="section-header center">
+        <div class="section-label"><span class="line"></span> How We Work</div>
+        <div class="section-title">From Idea to Launch</div>
+        <div class="section-subtitle">
+          A transparent, collaborative process designed to deliver quality solutions on time and on budget.
+        </div>
+      </div>
+      <div class="process-grid">
+        <div class="proc-step">
+          <div class="proc-num">01</div>
+          <div class="proc-icon">🔍</div>
+          <h3>Discovery</h3>
+          <p>Deep-dive into your goals, users, and market to define a clear product vision and roadmap.</p>
+        </div>
+        <div class="proc-step">
+          <div class="proc-num">02</div>
+          <div class="proc-icon">🎨</div>
+          <h3>Design</h3>
+          <p>Wireframes, prototypes, and polished UI validated with real user feedback before development.</p>
+        </div>
+        <div class="proc-step">
+          <div class="proc-num">03</div>
+          <div class="proc-icon">💻</div>
+          <h3>Develop</h3>
+          <p>Agile sprints with weekly demos. Clean, tested code delivered incrementally for fast progress.</p>
+        </div>
+        <div class="proc-step">
+          <div class="proc-num">04</div>
+          <div class="proc-icon">🚀</div>
+          <h3>Launch & Scale</h3>
+          <p>Deploy with CI/CD, monitoring, and ongoing support to iterate and grow with confidence.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== ABOUT ====== -->
+<section id="about" class="about-section">
+  <div class="section">
+    <div class="container">
+      <div class="about-layout">
+        <div class="about-visual">
+          <div class="about-img-box">
+            <div class="logo-display">
+              <div class="big-logo"><span class="q">Qode</span><span class="i">IO</span></div>
+              <div class="sub">Pioneering the Future</div>
+            </div>
+            <div class="yr-badge">
+              <span class="big">2016</span>
+              Founded
+            </div>
+          </div>
+        </div>
+        <div class="about-text">
+          <div class="section-label"><span class="line"></span> About QodeIO</div>
+          <h2>Pioneering the Future,<br>One Solution at a Time</h2>
+          <p>
+            At QodeIO, we believe in the power of innovation to transform businesses and communities.
+            Since 2016, we've been crafting bespoke strategies and cutting-edge technologies that
+            drive growth, efficiency, and meaningful change.
+          </p>
+          <p>
+            From MVPs to enterprise platforms, we've helped founders across industries
+            turn bold concepts into products that users love and investors fund.
+          </p>
+          <div class="values-row">
+            <div class="value-item">
+              <div class="value-icon">💡</div>
+              <div>
+                <h4>Innovation</h4>
+                <p>Latest proven tech, not hype</p>
+              </div>
+            </div>
+            <div class="value-item">
+              <div class="value-icon">🤝</div>
+              <div>
+                <h4>Integrity</h4>
+                <p>Transparent partnerships</p>
+              </div>
+            </div>
+            <div class="value-item">
+              <div class="value-icon">🎯</div>
+              <div>
+                <h4>Impact</h4>
+                <p>Results that matter</p>
+              </div>
+            </div>
+            <div class="value-item">
+              <div class="value-icon">⭐</div>
+              <div>
+                <h4>Excellence</h4>
+                <p>Quality in every detail</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== TESTIMONIALS ====== -->
+<section class="testimonials">
+  <div class="section">
+    <div class="container">
+      <div class="section-header center">
+        <div class="section-label"><span class="line"></span> Client Stories</div>
+        <div class="section-title">What Our Clients Say</div>
+        <div class="section-subtitle">Hear from the founders and teams who trusted QodeIO to bring their vision to life.</div>
+      </div>
+      <div class="testimonial-grid">
+        <div class="t-card">
+          <div class="t-stars">★★★★★</div>
+          <div class="t-quote">"QodeIO transformed our digital presence completely. Their innovative approach and commitment to excellence exceeded our expectations and positioned us for future growth."</div>
+          <div class="t-author">
+            <div class="t-avatar">S</div>
+            <div>
+              <div class="t-name">Sarah K.</div>
+              <div class="t-role">CEO, TechStart Inc.</div>
+            </div>
+          </div>
+        </div>
+        <div class="t-card">
+          <div class="t-stars">★★★★★</div>
+          <div class="t-quote">"Working with QodeIO was a game-changer. Their expertise in digital transformation helped us streamline operations and improve efficiency by 40%. Highly recommended!"</div>
+          <div class="t-author">
+            <div class="t-avatar">M</div>
+            <div>
+              <div class="t-name">Michael C.</div>
+              <div class="t-role">CTO, Global Ventures</div>
+            </div>
+          </div>
+        </div>
+        <div class="t-card">
+          <div class="t-stars">★★★★★</div>
+          <div class="t-quote">"The team's innovative approach and attention to detail is remarkable. They guided us through a complex build with professionalism. The results speak for themselves."</div>
+          <div class="t-author">
+            <div class="t-avatar">D</div>
+            <div>
+              <div class="t-name">David T.</div>
+              <div class="t-role">Founder, Innovation Labs</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== CONTACT CTA ====== -->
+<section id="contact" class="contact-cta">
+  <div class="contact-box">
+    <div class="section-label" style="justify-content: center;"><span class="line"></span> Get Started</div>
+    <h2>Ready to Build<br>Something <span class="highlight">Great</span>?</h2>
+    <p>Book a free consultation and see what we can create together.</p>
+    <div class="contact-btns">
+      <a href="mailto:hello@qode.io" class="btn btn-primary">Start a Conversation <span class="btn-arrow">→</span></a>
+      <a href="#" class="btn btn-outline">View Case Studies</a>
+    </div>
+  </div>
+</section>
+
+<!-- ====== FOOTER ====== -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="logo">
+        <span class="qode">Qode</span><span class="io">IO</span>
+      </a>
+      <p>From Code to Creation. Crafting bespoke strategies and cutting-edge technologies for business growth since 2016.</p>
+    </div>
+    <div class="fc">
+      <h4>Services</h4>
+      <a href="#">Web Solutions</a>
+      <a href="#">Mobile Development</a>
+      <a href="#">Custom Software</a>
+      <a href="#">Cloud Solutions</a>
+      <a href="#">Digital Transformation</a>
+    </div>
+    <div class="fc">
+      <h4>Company</h4>
+      <a href="#">About Us</a>
+      <a href="#">Case Studies</a>
+      <a href="#">Insights</a>
+      <a href="#">Contact</a>
+    </div>
+    <div class="fc">
+      <h4>Stay Updated</h4>
+      <p style="font-size: 14px; color: var(--footer-text); margin-bottom: 12px;">Get the latest insights and updates.</p>
+      <div class="subscribe-box">
+        <input type="email" placeholder="Your email">
+        <button>Subscribe</button>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2016&ndash;2026 QodeIO. All rights reserved.</p>
+    <div class="footer-socials">
+      <a href="#" aria-label="Facebook">f</a>
+      <a href="#" aria-label="X">𝕏</a>
+      <a href="#" aria-label="LinkedIn">in</a>
+      <a href="#" aria-label="Instagram">ig</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function toggleTheme() {
+    const html = document.documentElement;
+    const current = html.getAttribute('data-theme');
+    const next = current === 'light' ? 'dark' : 'light';
+    html.setAttribute('data-theme', next);
+    localStorage.setItem('qodeio-theme', next);
+  }
+
+  // Respect saved preference or system preference
+  (function() {
+    const saved = localStorage.getItem('qodeio-theme');
+    if (saved) {
+      document.documentElement.setAttribute('data-theme', saved);
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+
+    // Listen for system theme changes
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+      if (!localStorage.getItem('qodeio-theme')) {
+        document.documentElement.setAttribute('data-theme', e.matches ? 'dark' : 'light');
+      }
+    });
+  })();
+</script>
+
+</body>
+</html>
