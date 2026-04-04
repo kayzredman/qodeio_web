@@ -6,16 +6,16 @@ A modern, professional website for **QodeIO**, a forward-thinking tech studio cr
 
 ## Tech Stack
 
-| Layer | Technology | Version |
-|-------|-----------|---------|
-| **Framework** | [Next.js](https://nextjs.org/) (App Router) | 16.1.6 |
-| **Language** | TypeScript (strict mode) | 5.x |
-| **UI Library** | React | 19.2.3 |
-| **Styling** | Tailwind CSS (v4, CSS-based config) + CSS custom properties | 4.x |
-| **Bundler** | Turbopack (via Next.js) | — |
-| **Linting** | ESLint + eslint-config-next | 9.x |
-| **Fonts** | Geist Sans + Geist Mono (via `next/font/google`) | — |
-| **Deployment** | Optimized for Vercel | — |
+| Layer          | Technology                                                  | Version |
+| -------------- | ----------------------------------------------------------- | ------- |
+| **Framework**  | [Next.js](https://nextjs.org/) (App Router)                 | 16.1.6  |
+| **Language**   | TypeScript (strict mode)                                    | 5.x     |
+| **UI Library** | React                                                       | 19.2.3  |
+| **Styling**    | Tailwind CSS (v4, CSS-based config) + CSS custom properties | 4.x     |
+| **Bundler**    | Turbopack (via Next.js)                                     | —       |
+| **Linting**    | ESLint + eslint-config-next                                 | 9.x     |
+| **Fonts**      | Geist Sans + Geist Mono (via `next/font/google`)            | —       |
+| **Deployment** | Optimized for Vercel                                        | —       |
 
 ---
 
@@ -23,18 +23,19 @@ A modern, professional website for **QodeIO**, a forward-thinking tech studio cr
 
 ### Colors
 
-| Token | Hex | Usage |
-|-------|-----|-------|
-| **Blue (Primary)** | `#0072CE` | CTAs, links, accents, highlights |
-| **Blue Dark** | `#005BA1` | Hover states, gradients |
-| **Blue Light** | `#3A9BDC` | Gradient endpoints, dark mode text glow |
-| **Gray Logo** | `#7D8895` | "Qode" text in logo |
-| **Dark Navy** | `#0B1120` | Dark mode background |
-| **Dark Section** | `#0f172a` | Stats strip, footer, CTA banner |
+| Token              | Hex       | Usage                                   |
+| ------------------ | --------- | --------------------------------------- |
+| **Blue (Primary)** | `#0072CE` | CTAs, links, accents, highlights        |
+| **Blue Dark**      | `#005BA1` | Hover states, gradients                 |
+| **Blue Light**     | `#3A9BDC` | Gradient endpoints, dark mode text glow |
+| **Gray Logo**      | `#7D8895` | "Qode" text in logo                     |
+| **Dark Navy**      | `#0B1120` | Dark mode background                    |
+| **Dark Section**   | `#0f172a` | Stats strip, footer, CTA banner         |
 
 ### Logo
 
 The QodeIO logo is a typographic wordmark:
+
 - **"Qode"** — rendered in Gray Logo (`#7D8895`)
 - **"IO"** — rendered in Blue (`#0072CE`)
 - Font: Inter / Geist Sans, weight 800, letter-spacing -0.5px
@@ -43,18 +44,18 @@ The QodeIO logo is a typographic wordmark:
 
 Two favicon variants that switch dynamically with the theme:
 
-| Variant | Design | When Used |
-|---------|--------|-----------|
-| **Light (Option A)** | Blue gradient rounded square + white bold "Q" | Light theme active |
-| **Dark (Option B)** | Navy rounded square + gray "Q" + blue "i", blue border | Dark theme active |
+| Variant              | Design                                                 | When Used          |
+| -------------------- | ------------------------------------------------------ | ------------------ |
+| **Light (Option A)** | Blue gradient rounded square + white bold "Q"          | Light theme active |
+| **Dark (Option B)**  | Navy rounded square + gray "Q" + blue "i", blue border | Dark theme active  |
 
 **Standard sizes generated:** 16×16, 32×32, 48×48, 64×64, 180×180 (Apple Touch), 192×192 (Android Chrome), 512×512 (Android splash), SVG (scalable).
 
 ### Typography
 
-| Font | Variable | Usage |
-|------|----------|-------|
-| Geist Sans | `--font-geist-sans` | Body text, headings, UI |
+| Font       | Variable            | Usage                    |
+| ---------- | ------------------- | ------------------------ |
+| Geist Sans | `--font-geist-sans` | Body text, headings, UI  |
 | Geist Mono | `--font-geist-mono` | Code snippets (reserved) |
 
 ### Theme System
@@ -142,11 +143,11 @@ npm run lint
 
 ## Pages & Sections
 
-| Route | Sections |
-|-------|----------|
-| `/` (Home) | Hero → Stats Strip → Services → CTA Banner → Process → About → Testimonials → Contact CTA |
-| `/about` | About section (reuses component) |
-| `/services` | Services section (reuses component) |
+| Route       | Sections                                                                                  |
+| ----------- | ----------------------------------------------------------------------------------------- |
+| `/` (Home)  | Hero → Stats Strip → Services → CTA Banner → Process → About → Testimonials → Contact CTA |
+| `/about`    | About section (reuses component)                                                          |
+| `/services` | Services section (reuses component)                                                       |
 
 ---
 

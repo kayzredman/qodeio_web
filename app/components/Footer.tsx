@@ -110,7 +110,17 @@ export default function Footer() {
       {/* Bottom */}
       <div className="footer-bottom">
         <p style={{ fontSize: 13, color: "#475569" }}>
-          &copy; 2016&ndash;2026 QodeIO. All rights reserved.
+          &copy; 2016&ndash;2026 Powered by{" "}
+          <span
+            style={{
+              color: "var(--blue)",
+              textShadow: "0 0 8px rgba(0, 114, 206, 0.5), 0 0 20px rgba(0, 114, 206, 0.25)",
+              fontWeight: 600,
+            }}
+          >
+            QodeIO
+          </span>
+          . All rights reserved.
         </p>
         <div style={{ display: "flex", gap: 12 }}>
           {[
