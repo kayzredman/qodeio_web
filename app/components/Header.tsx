@@ -8,6 +8,7 @@ import { toggleTheme } from "../lib/theme";
 import Logo from "./Logo";
 
 const links = [
+  { href: "/", label: "Home" },
   { href: "/work", label: "Work" },
   { href: "/services", label: "Services" },
   { href: "/about", label: "About" },
@@ -36,7 +37,7 @@ export default function Header() {
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
-    const onResize = () => window.innerWidth > 832 && close();
+    const onResize = () => window.innerWidth > 928 && close();
     window.addEventListener("keydown", onKey);
     window.addEventListener("resize", onResize);
     return () => {
