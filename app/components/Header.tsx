@@ -1,305 +1,104 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useCallback, useEffect, useState } from "react";
+import { consultHref } from "../lib/site";
+import { toggleTheme } from "../lib/theme";
+import Logo from "./Logo";
 
-function updateFavicons(theme: string) {
-  const variant = theme === "dark" ? "dark" : "light";
-  const selectors = [
-    { sel: 'link[rel="icon"][sizes="16x16"]', href: `/favicons/${variant}/favicon-16x16.png` },
-    { sel: 'link[rel="icon"][sizes="32x32"]', href: `/favicons/${variant}/favicon-32x32.png` },
-    { sel: 'link[rel="icon"][sizes="48x48"]', href: `/favicons/${variant}/favicon-48x48.png` },
-    { sel: 'link[rel="icon"][sizes="192x192"]', href: `/favicons/${variant}/android-chrome-192x192.png` },
-    { sel: 'link[rel="icon"][sizes="512x512"]', href: `/favicons/${variant}/android-chrome-512x512.png` },
-    { sel: 'link[rel="apple-touch-icon"]', href: `/favicons/${variant}/apple-touch-icon.png` },
-  ];
-  for (const { sel, href } of selectors) {
-    const el = document.querySelector(sel) as HTMLLinkElement | null;
-    if (el) el.href = href;
-  }
-}
+const links = [
+  { href: "/work/getin", label: "Work" },
+  { href: "/services", label: "Services" },
+  { href: "/about", label: "About" },
+  { href: "/#contact", label: "Contact" },
+];
 
-function toggleTheme() {
-  const html = document.documentElement;
-  const current = html.getAttribute("data-theme");
-  const next = current === "light" ? "dark" : "light";
-  html.setAttribute("data-theme", next);
-  localStorage.setItem("qodeio-theme", next);
-  updateFavicons(next);
-}
-
-export default function Header() {
-  const [menuOpen, setMenuOpen] = useState(false);
-
-  const closeMenu = useCallback(() => setMenuOpen(false), []);
-
-  useEffect(() => {
-    if (!menuOpen) return;
-    const handleResize = () => { if (window.innerWidth > 768) closeMenu(); };
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, [menuOpen, closeMenu]);
-
+function ThemeButton() {
   return (
-    <>
-      <header
-        style={{
-          position: "fixed",
-          top: 0,
-          left: 0,
-          right: 0,
-          zIndex: 100,
-          background: "var(--header-bg)",
-          backdropFilter: "blur(20px)",
-          WebkitBackdropFilter: "blur(20px)",
-          borderBottom: "1px solid var(--header-border)",
-          padding: "0 48px",
-          height: 72,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          transition: "background var(--transition), border-color var(--transition)",
-        }}
-      >
-        <Link
-          href="/"
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: 3,
-            fontSize: 26,
-            fontWeight: 800,
-            textDecoration: "none",
-            letterSpacing: -0.5,
-          }}
-        >
-          <span style={{ color: "var(--gray-logo)", transition: "color var(--transition)" }}>Qode</span>
-          <span style={{ color: "var(--blue)" }}>IO</span>
-        </Link>
-
-        {/* Desktop nav */}
-        <nav className="desktop-nav" style={{ display: "flex", gap: 32, alignItems: "center" }}>
-          <Link href="/services" className="nav-text" style={navLinkStyle}>
-            Services
-          </Link>
-          <Link href="/#process" className="nav-text" style={navLinkStyle}>
-            How We Work
-          </Link>
-          <Link href="/about" className="nav-text" style={navLinkStyle}>
-            About
-          </Link>
-          <Link href="/#contact" className="nav-text" style={navLinkStyle}>
-            Contact
-          </Link>
-          <button
-            onClick={toggleTheme}
-            aria-label="Toggle theme"
-            style={{
-              width: 44,
-              height: 44,
-              borderRadius: 12,
-              border: "1px solid var(--border)",
-              background: "var(--bg-card)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              cursor: "pointer",
-              fontSize: 18,
-              transition: "all 0.2s",
-              color: "var(--text-tertiary)",
-              marginLeft: 4,
-            }}
-          >
-            <span className="icon-moon">🌙</span>
-            <span className="icon-sun">☀️</span>
-          </button>
-          <Link
-            href="/#contact"
-            style={{
-              background: "var(--blue)",
-              color: "#fff",
-              padding: "10px 24px",
-              borderRadius: "var(--radius-sm)",
-              fontWeight: 600,
-              fontSize: 14.5,
-              textDecoration: "none",
-              transition: "all 0.2s",
-              boxShadow: "var(--shadow-blue)",
-            }}
-          >
-            Get Free Consultation
-          </Link>
-        </nav>
-
-        {/* Mobile controls */}
-        <div className="mobile-controls" style={{ display: "none", alignItems: "center", gap: 8 }}>
-          <button
-            onClick={toggleTheme}
-            aria-label="Toggle theme"
-            style={{
-              width: 40,
-              height: 40,
-              borderRadius: 10,
-              border: "1px solid var(--border)",
-              background: "var(--bg-card)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              cursor: "pointer",
-              fontSize: 16,
-              color: "var(--text-tertiary)",
-            }}
-          >
-            <span className="icon-moon">🌙</span>
-            <span className="icon-sun">☀️</span>
-          </button>
-          <button
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Toggle menu"
-            className="hamburger-btn"
-            style={{
-              width: 40,
-              height: 40,
-              borderRadius: 10,
-              border: "1px solid var(--border)",
-              background: "var(--bg-card)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              cursor: "pointer",
-              flexDirection: "column",
-              gap: menuOpen ? 0 : 5,
-              padding: 10,
-              transition: "all 0.3s",
-            }}
-          >
-            <span
-              style={{
-                display: "block",
-                width: 18,
-                height: 2,
-                background: "var(--text-secondary)",
-                borderRadius: 2,
-                transition: "all 0.3s",
-                transform: menuOpen ? "rotate(45deg) translate(1px, 1px)" : "none",
-              }}
-            />
-            <span
-              style={{
-                display: "block",
-                width: 18,
-                height: 2,
-                background: "var(--text-secondary)",
-                borderRadius: 2,
-                transition: "all 0.3s",
-                opacity: menuOpen ? 0 : 1,
-              }}
-            />
-            <span
-              style={{
-                display: "block",
-                width: 18,
-                height: 2,
-                background: "var(--text-secondary)",
-                borderRadius: 2,
-                transition: "all 0.3s",
-                transform: menuOpen ? "rotate(-45deg) translate(1px, -1px)" : "none",
-              }}
-            />
-          </button>
-        </div>
-      </header>
-
-      {/* Mobile menu overlay */}
-      {menuOpen && (
-        <div
-          className="mobile-overlay"
-          onClick={closeMenu}
-          style={{
-            position: "fixed",
-            inset: 0,
-            zIndex: 98,
-            background: "rgba(0,0,0,0.3)",
-            backdropFilter: "blur(4px)",
-          }}
-        />
-      )}
-
-      {/* Mobile slide-down menu */}
-      <nav
-        className="mobile-menu"
-        style={{
-          position: "fixed",
-          top: 72,
-          left: 0,
-          right: 0,
-          zIndex: 99,
-          background: "var(--header-bg)",
-          backdropFilter: "blur(20px)",
-          WebkitBackdropFilter: "blur(20px)",
-          borderBottom: "1px solid var(--header-border)",
-          padding: menuOpen ? "16px 24px 24px" : "0 24px",
-          maxHeight: menuOpen ? 400 : 0,
-          overflow: "hidden",
-          transition: "max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1), padding 0.35s cubic-bezier(0.4, 0, 0.2, 1)",
-          display: "none",
-        }}
-      >
-        <Link href="/services" onClick={closeMenu} style={mobileLinkStyle}>Services</Link>
-        <Link href="/#process" onClick={closeMenu} style={mobileLinkStyle}>How We Work</Link>
-        <Link href="/about" onClick={closeMenu} style={mobileLinkStyle}>About</Link>
-        <Link href="/#contact" onClick={closeMenu} style={mobileLinkStyle}>Contact</Link>
-        <Link
-          href="/#contact"
-          onClick={closeMenu}
-          style={{
-            display: "block",
-            background: "var(--blue)",
-            color: "#fff",
-            padding: "14px 24px",
-            borderRadius: "var(--radius-sm)",
-            fontWeight: 600,
-            fontSize: 15,
-            textDecoration: "none",
-            textAlign: "center",
-            marginTop: 8,
-            boxShadow: "var(--shadow-blue)",
-          }}
-        >
-          Get Free Consultation
-        </Link>
-      </nav>
-
-      <style>{`
-        [data-theme="light"] .icon-sun { display: none; }
-        [data-theme="dark"] .icon-moon { display: none; }
-        .nav-text:hover { color: var(--text-primary) !important; }
-        @media (max-width: 768px) {
-          header { padding: 0 20px !important; }
-          .desktop-nav { display: none !important; }
-          .mobile-controls { display: flex !important; }
-          .mobile-menu { display: block !important; }
-        }
-      `}</style>
-    </>
+    <button type="button" className="icon-btn" onClick={toggleTheme} aria-label="Switch light or dark theme">
+      <svg className="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+        <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" />
+      </svg>
+      <svg className="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+      </svg>
+    </button>
   );
 }
 
-const navLinkStyle: React.CSSProperties = {
-  color: "var(--text-muted)",
-  textDecoration: "none",
-  fontSize: 14.5,
-  fontWeight: 500,
-  transition: "color 0.2s",
-};
+export default function Header() {
+  const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const close = useCallback(() => setOpen(false), []);
 
-const mobileLinkStyle: React.CSSProperties = {
-  display: "block",
-  padding: "14px 0",
-  fontSize: 16,
-  fontWeight: 500,
-  color: "var(--text-secondary)",
-  textDecoration: "none",
-  borderBottom: "1px solid var(--border)",
-  transition: "color 0.2s",
-};
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
+    const onResize = () => window.innerWidth > 832 && close();
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("resize", onResize);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [open, close]);
+
+  return (
+    <>
+      <header className="nav">
+        <div className="container nav__inner">
+          <Link href="/" className="wordmark" onClick={close}>
+            <Logo title="QodeIO home" />
+          </Link>
+
+          <nav className="nav__links" aria-label="Main">
+            {links.map((l) => (
+              <Link
+                key={l.href}
+                href={l.href}
+                className="nav__link"
+                aria-current={pathname === l.href ? "page" : undefined}
+              >
+                {l.label}
+              </Link>
+            ))}
+            <ThemeButton />
+            <a href={consultHref} className="btn btn--primary btn--small">
+              Talk to us
+            </a>
+          </nav>
+
+          <div className="nav__mobile">
+            <ThemeButton />
+            <button
+              type="button"
+              className="icon-btn"
+              aria-expanded={open}
+              aria-controls="menu-panel"
+              aria-label={open ? "Close menu" : "Open menu"}
+              onClick={() => setOpen((o) => !o)}
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {open && <div className="menu-scrim" onClick={close} aria-hidden="true" />}
+      <nav id="menu-panel" className="menu-panel" data-open={open} aria-label="Mobile" inert={!open}>
+        {links.map((l) => (
+          <Link key={l.href} href={l.href} onClick={close}>
+            {l.label}
+          </Link>
+        ))}
+        <a href={consultHref} className="btn btn--primary" onClick={close}>
+          Talk to us
+        </a>
+      </nav>
+    </>
+  );
+}

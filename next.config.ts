@@ -1,7 +1,9 @@
 import type { NextConfig } from "next";
 
+// Static export for Cloudflare Pages: `next build` writes the site to ./out.
 const nextConfig: NextConfig = {
-  /* config options here */
+  output: "export",
+  images: { unoptimized: true },
 };
 
 export default nextConfig;

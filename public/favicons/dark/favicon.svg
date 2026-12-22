@@ -1,16 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#0f172a"/>
-      <stop offset="100%" style="stop-color:#162544"/>
-    </linearGradient>
-  </defs>
-  <rect x="6" y="6" width="500" height="500" rx="96" ry="96" fill="url(#bg)"
-        stroke="rgba(0,114,206,0.4)" stroke-width="6"/>
-  <text x="225" y="256" text-anchor="middle" dominant-baseline="central"
-        font-family="Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif"
-        font-weight="900" font-size="300" fill="#7D8895" letter-spacing="-8">Q</text>
-  <text x="370" y="290" text-anchor="middle" dominant-baseline="central"
-        font-family="Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif"
-        font-weight="900" font-size="180" fill="#0072CE">i</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect x="6" y="6" width="500" height="500" rx="96" fill="#0F172A" stroke="#0072CE" stroke-opacity="0.4" stroke-width="6"/><path fill="#7D8895" d="M320.85 373.75L279.75 373.75L263.55 353.95Q256.95 357.25 247.05 359.05Q237.15 360.85 225.15 360.85Q193.35 360.85 169.65 346.90Q145.95 332.95 133.05 307.75Q120.15 282.55 120.15 249.85Q120.15 218.05 132.15 192.85Q144.15 167.65 167.70 152.95Q191.25 138.25 225.15 138.25Q259.05 138.25 282.45 152.95Q305.85 167.65 317.85 192.85Q329.85 218.05 329.85 249.85Q329.85 279.55 319.95 301.30Q310.05 323.05 292.05 338.05L320.85 373.75M225.15 318.25Q228.45 318.25 231.15 317.80Q233.85 317.35 236.25 316.45L207.15 281.05L248.25 281.05L261.45 298.45Q268.35 290.95 272.25 279.40Q276.15 267.85 276.15 249.85Q276.15 231.55 270.90 215.95Q265.65 200.35 254.40 190.60Q243.15 180.85 225.15 180.85Q206.85 180.85 195.60 190.60Q184.35 200.35 179.10 215.95Q173.85 231.55 173.85 249.85Q173.85 267.85 179.25 283.45Q184.65 299.05 195.90 308.65Q207.15 318.25 225.15 318.25"/><path fill="#0072CE" d="M385.48 355.34L354.52 355.34L354.52 258.50L385.48 258.50L385.48 355.34M386.02 247.70L353.98 247.70L353.98 224.66L386.02 224.66"/></svg>
