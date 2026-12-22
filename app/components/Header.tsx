@@ -8,7 +8,7 @@ import { toggleTheme } from "../lib/theme";
 import Logo from "./Logo";
 
 const links = [
-  { href: "/work/getin", label: "Work" },
+  { href: "/work", label: "Work" },
   { href: "/services", label: "Services" },
   { href: "/about", label: "About" },
   { href: "/#contact", label: "Contact" },
@@ -59,7 +59,7 @@ export default function Header() {
                 key={l.href}
                 href={l.href}
                 className="nav__link"
-                aria-current={pathname === l.href ? "page" : undefined}
+                aria-current={pathname === l.href || (l.href === "/work" && pathname.startsWith("/work/")) ? "page" : undefined}
               >
                 {l.label}
               </Link>

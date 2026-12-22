@@ -3,7 +3,7 @@ import { contact, currentYear, founded } from "../lib/site";
 import Logo from "./Logo";
 
 const links = [
-  { href: "/work/getin", label: "GetIn case study" },
+  { href: "/work", label: "Work" },
   { href: "/services", label: "Services" },
   { href: "/about", label: "About" },
   { href: "/#contact", label: "Contact" },

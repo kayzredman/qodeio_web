@@ -1,5 +1,5 @@
 /* Hallmark · shape: Split Studio · genre: atmospheric · theme: Midnight (by request) · redesign: full
- * hero: Stage (/), Banner (/services, /about, /work/getin) · nav: edge-aligned · footer: colophon block · imagery: the product (GetIn captures) · signature: GetIn's organiser dashboard on a midnight panel beside the head, the studio's own work as the first screen
+ * hero: Stage (/), Banner (/services, /about, /work, /work/*) · nav: edge-aligned · footer: colophon block · imagery: the product (GetIn captures, and screens of every project from its own app or design files, with sample data) · signature: GetIn's organiser dashboard on a midnight panel beside the head, the studio's own work as the first screen
  * axes: dark/grotesk-sans/cool · posture: committed · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: R, one family at two widths, so the years figure and the panel carry the rhythm */
 /* Hallmark · brand kept: the QodeIO wordmark and Q mark (Geist 800; #94A3B8 and #3A9BDC on the night, #7D8895 and #0072CE on the day sheet), redrawn as SVG paths */
@@ -262,11 +262,40 @@ h3 { font-weight: 500; font-stretch: 100%; }
 .case__row li { padding-left: var(--space-lg); position: relative; color: var(--color-ink-2); max-width: 60ch; }
 .case__row li::before { content: ""; position: absolute; left: 0; top: 0.8em; width: var(--space-sm); height: var(--rule-hair); background: var(--color-muted); }
 .case__row p { color: var(--color-ink-2); max-width: 60ch; }
+.case__figs--phones { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; max-width: 60rem; }
+.case__figs--single { grid-template-columns: minmax(0, 1fr); }
+.case__figs--pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+.case__next { margin-top: var(--space-xl); color: var(--color-ink-2); }
+.case__gap { margin-top: var(--space-3xl); }
 @media (max-width: 60rem) {
   .case__figs { grid-template-columns: minmax(0, 1fr); }
   .case__figs .fig--ticket { max-width: 320px; }
+  .case__figs--phones { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md); }
   .case__row { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
 }
+@media (max-width: 40rem) { .case__figs--phones { grid-template-columns: minmax(0, 1fr); max-width: 320px; } }
+
+/* At a glance: four facts in a ruled row */
+.facts { margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap-columns); border-top: var(--rule-hair) solid var(--color-rule-2); padding-top: var(--space-md); }
+.facts dt { font-size: var(--text-sm); color: var(--color-muted); margin-bottom: var(--space-2xs); }
+.facts dd { margin: 0; font-weight: 500; }
+@media (max-width: 52rem) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-lg); } }
+
+/* ---------- Project index: ruled rows, the whole row is the link ---------- */
+.page-head + .section--index { padding-top: var(--space-md); }
+.projects { margin: 0; padding: 0; list-style: none; border-top: var(--rule-hair) solid var(--color-rule-2); }
+.projects__item { position: relative; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 4fr); gap: var(--gap-columns); align-items: baseline; padding-block: var(--space-xl); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.projects__name { font-size: var(--text-2xl); overflow-wrap: break-word; min-width: 0; }
+.projects__name a { color: var(--color-ink); text-decoration: none; }
+.projects__name a::after { content: ""; position: absolute; inset: 0; }
+.projects__name a:focus-visible { outline: none; }
+.projects__item:has(a:focus-visible) { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.projects__item:hover .projects__name a { text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+.projects__summary { color: var(--color-ink-2); max-width: 46ch; }
+.projects__meta { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); }
+.projects__meta dt { font-size: var(--text-sm); color: var(--color-muted); }
+.projects__meta dd { margin: 0; font-weight: 500; }
+@media (max-width: 60rem) { .projects__item { grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); padding-block: var(--space-lg); } .projects__meta { margin-top: var(--space-xs); max-width: 28rem; } }
 
 /* ---------- Footer: colophon block ---------- */
 .footer { border-top: var(--rule-hair) solid var(--color-rule); padding-block: var(--space-2xl) var(--space-xl); }
