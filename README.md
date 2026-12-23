@@ -1,169 +1,87 @@
-# QodeIO — From Code to Creation
+# QodeIO: from code to creation
 
-A modern, professional website for **QodeIO**, a forward-thinking tech studio crafting cutting-edge digital solutions for startups and entrepreneurs. Built with Next.js 16, featuring a dual light/dark theme with dynamic favicon switching.
+The website for **QodeIO**, a software studio in Accra, Ghana, building web, mobile and custom software since 2016. Live at [qodeio.com](https://qodeio.com).
 
----
+## Stack
 
-## Tech Stack
+- **Next.js 16** (App Router), **React 19**, **TypeScript** (strict)
+- **Tailwind CSS 4**, plus design tokens in `app/tokens.css` and page styles in `app/globals.css`
+- **Mona Sans**, loaded with `next/font/google`
+- **Static export** (`output: "export"`): `npm run build` writes plain HTML, CSS and images to `out/`
+- Hosted on **Cloudflare Pages**
 
-| Layer          | Technology                                                  | Version |
-| -------------- | ----------------------------------------------------------- | ------- |
-| **Framework**  | [Next.js](https://nextjs.org/) (App Router)                 | 16.1.6  |
-| **Language**   | TypeScript (strict mode)                                    | 5.x     |
-| **UI Library** | React                                                       | 19.2.3  |
-| **Styling**    | Tailwind CSS (v4, CSS-based config) + CSS custom properties | 4.x     |
-| **Bundler**    | Turbopack (via Next.js)                                     | —       |
-| **Linting**    | ESLint + eslint-config-next                                 | 9.x     |
-| **Fonts**      | Geist Sans + Geist Mono (via `next/font/google`)            | —       |
-| **Deployment** | Optimized for Vercel                                        | —       |
+## Getting started
 
----
-
-## Brand Identity
-
-### Colors
-
-| Token              | Hex       | Usage                                   |
-| ------------------ | --------- | --------------------------------------- |
-| **Blue (Primary)** | `#0072CE` | CTAs, links, accents, highlights        |
-| **Blue Dark**      | `#005BA1` | Hover states, gradients                 |
-| **Blue Light**     | `#3A9BDC` | Gradient endpoints, dark mode text glow |
-| **Gray Logo**      | `#7D8895` | "Qode" text in logo                     |
-| **Dark Navy**      | `#0B1120` | Dark mode background                    |
-| **Dark Section**   | `#0f172a` | Stats strip, footer, CTA banner         |
-
-### Logo
-
-The QodeIO logo is a typographic wordmark:
-
-- **"Qode"** — rendered in Gray Logo (`#7D8895`)
-- **"IO"** — rendered in Blue (`#0072CE`)
-- Font: Inter / Geist Sans, weight 800, letter-spacing -0.5px
-
-### Favicons
-
-Two favicon variants that switch dynamically with the theme:
-
-| Variant              | Design                                                 | When Used          |
-| -------------------- | ------------------------------------------------------ | ------------------ |
-| **Light (Option A)** | Blue gradient rounded square + white bold "Q"          | Light theme active |
-| **Dark (Option B)**  | Navy rounded square + gray "Q" + blue "i", blue border | Dark theme active  |
-
-**Standard sizes generated:** 16×16, 32×32, 48×48, 64×64, 180×180 (Apple Touch), 192×192 (Android Chrome), 512×512 (Android splash), SVG (scalable).
-
-### Typography
-
-| Font       | Variable            | Usage                    |
-| ---------- | ------------------- | ------------------------ |
-| Geist Sans | `--font-geist-sans` | Body text, headings, UI  |
-| Geist Mono | `--font-geist-mono` | Code snippets (reserved) |
-
-### Theme System
-
-- CSS custom properties on `[data-theme="light"]` / `[data-theme="dark"]`
-- Toggle stored in `localStorage` key: `qodeio-theme`
-- Respects system preference via `prefers-color-scheme` media query
-- Smooth transitions: `0.35s cubic-bezier(0.4, 0, 0.2, 1)`
-
----
-
-## Project Structure
-
-```
-qodeio_web/
-├── app/
-│   ├── globals.css              # Theme variables, shared styles, buttons, responsive
-│   ├── layout.tsx               # Root layout (fonts, metadata, ThemeProvider wrapper)
-│   ├── page.tsx                 # Home page (composes all section components)
-│   ├── about/
-│   │   └── page.tsx             # About page
-│   ├── services/
-│   │   └── page.tsx             # Services page
-│   └── components/
-│       ├── ThemeProvider.tsx     # Client: theme detection, favicon switching
-│       ├── Header.tsx           # Client: frosted glass nav, theme toggle, CTA
-│       ├── Hero.tsx             # Split hero with floating badges, gradient text
-│       ├── StatsStrip.tsx       # Dark stats bar (9+ years, 50+ projects, etc.)
-│       ├── Services.tsx         # 6-card service grid with hover effects
-│       ├── CTABanner.tsx        # Always-dark CTA section with glow
-│       ├── Process.tsx          # 4-step process with border dividers
-│       ├── About.tsx            # Split layout with values grid
-│       ├── Testimonials.tsx     # 3-card testimonial grid
-│       ├── ContactCTA.tsx       # Centered contact card with dual CTAs
-│       └── Footer.tsx           # Client: 4-column footer, subscribe form, socials
-├── public/
-│   ├── favicon.png              # Default 32×32 favicon
-│   ├── favicons/
-│   │   ├── light/               # Option A favicons (all sizes + SVG)
-│   │   └── dark/                # Option B favicons (all sizes + SVG)
-│   └── images/
-│       ├── logo.png
-│       ├── about_bkg.png
-│       └── services_bkg.png
-├── package.json
-├── tsconfig.json                # Strict mode, @/* path alias
-├── next.config.ts
-├── eslint.config.mjs
-├── postcss.config.mjs           # Tailwind v4 PostCSS plugin
-└── mockup-final.html            # Approved design mockup (source of truth)
-```
-
----
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js 18+ (LTS recommended)
-- npm, yarn, pnpm, or bun
-
-### Development
+Needs Node.js 22 (the version Cloudflare builds with).
 
 ```bash
 npm install
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) in your browser.
-
-### Build
-
-```bash
-npm run build
-npm run start
-```
-
-### Linting
-
-```bash
+npm run dev      # http://localhost:3000
+npm run build    # static site in out/
 npm run lint
 ```
 
+To preview the production build locally, serve `out/` with any static server, for example `cd out && python3 -m http.server 3123`.
+
+## Pages
+
+| Route          | What it is                                                         |
+| -------------- | ------------------------------------------------------------------ |
+| `/`            | Home: hero, services, GetIn feature, more work, process, about, contact |
+| `/services`    | The six services                                                   |
+| `/about`       | The studio                                                         |
+| `/work`        | All projects                                                       |
+| `/work/getin`  | GetIn case study (e-ticketing with mobile money, live at getin.qodeio.com) |
+| `/work/[slug]` | Case studies: Lotris, Oikos, goWayfa, Resu-Dog, DBA Analytics, TrendMarga |
+
+## Project layout
+
+```
+app/
+├── layout.tsx         # Fonts, metadata, theme script, header and footer
+├── page.tsx           # Home page
+├── tokens.css         # Colours, type scale, spacing (design tokens)
+├── base.css           # Shared base rules
+├── globals.css        # Page and component styles
+├── about/  services/  work/
+├── components/        # Header, Hero, Services, Process, WorkFeature, MoreWork, ProjectList, Contact, Footer, Logo, ...
+└── lib/
+    ├── site.ts        # Contact details and shared site data
+    ├── work.ts        # Every project and case study (text, stage, stack, screenshots)
+    └── theme.ts       # Light/dark switching and favicon swap
+public/
+├── brand/             # Wordmark SVGs (light and dark backgrounds)
+├── favicons/          # Light and dark favicon sets
+├── favicon.ico
+└── work/<project>/    # Case-study screenshots (WebP)
+```
+
+## Adding or editing a case study
+
+Edit `app/lib/work.ts`. Each project has a name, summary, sector, stage, platforms, stack, figures and sections of text. Put screenshots in `public/work/<slug>/` as WebP, and give each figure its real width and height. The `/work/<slug>` page is generated automatically at build time.
+
+Use honest stage labels (Live, Delivered, In development, Prototype), and never add numbers, quotes or client logos that aren't real.
+
+## Brand
+
+- Wordmark: **Qode** in `#7D8895`, **IO** in `#0072CE`
+- Tagline: *From Code to Creation*
+- Dark theme by default. Visitors can switch to light, and the choice is saved in `localStorage` (`qodeio-theme`). The favicon set switches with the theme.
+
+## Branches and deploys
+
+| Branch    | Deploys to                                        |
+| --------- | ------------------------------------------------- |
+| `dev`     | Not deployed; day-to-day work                     |
+| `staging` | https://staging.qodeio.pages.dev (preview)        |
+| `prod`    | https://qodeio.com and https://www.qodeio.com     |
+
+Cloudflare Pages builds each push with `npm run build` and publishes `out/`. The workflow is: work on `dev`, merge into `staging` and check the preview, then merge into `prod`.
+
+## Email
+
+`hello@qodeio.com` uses Cloudflare Email Routing, which forwards incoming mail to the team inbox.
+
 ---
 
-## Pages & Sections
-
-| Route       | Sections                                                                                  |
-| ----------- | ----------------------------------------------------------------------------------------- |
-| `/` (Home)  | Hero → Stats Strip → Services → CTA Banner → Process → About → Testimonials → Contact CTA |
-| `/about`    | About section (reuses component)                                                          |
-| `/services` | Services section (reuses component)                                                       |
-
----
-
-## Design Reference
-
-The approved design mockup is `mockup-final.html` at the project root. It contains the complete HTML/CSS specification for all sections in both light and dark themes. All component implementations are faithful reproductions of this mockup using inline styles with CSS custom properties.
-
----
-
-## Key Design Decisions
-
-- **Inline styles with CSS variables** — Components use inline `style` props referencing CSS custom properties for reliable theme switching, rather than trying to translate complex mockup CSS into Tailwind utility classes.
-- **Component-scoped `<style>` blocks** — Each component includes its own `<style>` tag for pseudo-elements (::before, :hover), CSS Grid layouts, and responsive breakpoints that can't be expressed as inline styles.
-- **Dynamic favicons** — `ThemeProvider` and `Header` both call `updateFavicons()` to swap `<link>` tag `href` attributes when the theme changes.
-- **Always-dark sections** — Footer and CTA Banner use hardcoded dark colors regardless of theme, consistent with the design.
-
----
-
-© 2016–2026 QodeIO. All rights reserved.
+© 2016–2026 QodeIO
